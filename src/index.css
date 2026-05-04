@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-purple: #31246f;
+  --color-brand-blue: #78bff0;
+  --color-brand-magenta: #b84cc2;
+  --color-brand-ice: #f4fbff;
+  --color-brand-lavender: #f3e9fa;
+  --color-brand-muted: #665fa0;
+
+  --shadow-brand: 0 18px 50px rgba(49, 36, 111, 0.16);
+  --shadow-hero: 0 30px 80px rgba(49, 36, 111, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+h1, h2 {
+  font-family: "Baloo 2", cursive;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}
