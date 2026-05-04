@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 
-import scene1 from "../assets/scene1.jpg";
-import scene2 from "../assets/scene2.jpg";
-import scene3 from "../assets/scene3.jpg";
-import scene4 from "../assets/scene4.jpg";
+import scene1 from "../assets/scene1.png";
+import scene2 from "../assets/scene2.png";
+import scene3 from "../assets/scene3.png";
+import scene4 from "../assets/scene4.png";
 
 const outletImages = [
   {
@@ -13,12 +13,12 @@ const outletImages = [
   },
   {
     image: scene2,
-    title: "Step Into FOMO",
+    title: "Step Into Yogurtbar",
     subtitle: "Where colour, cravings, and cool vibes come together.",
   },
   {
     image: scene3,
-    title: "You Had Me at Froyo",
+    title: "You Had Me at Yogurt",
     subtitle: "Chill, click, and enjoy the moment.",
   },
   {
@@ -51,7 +51,7 @@ export default function Outlets() {
           </h2>
 
           <p className="mt-4 text-lg text-brand-muted">
-            Not just froyo,  it’s colour, mood, and moments you actually
+            Not just yogurt, it’s colour, mood, and moments you actually
             remember.
           </p>
         </motion.div>

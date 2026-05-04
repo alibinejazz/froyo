@@ -14,8 +14,8 @@ const flavourPositions = [
     [0, -0.45, -0.2],
     [-0.12, -0.47, -0.2],
     [0.12, -0.47, -0.2],
-    [-0.08, -0.28, -0.22],
-    [0.16, -0.3, -0.22],
+    [-0.36, -0.47, -0.22],
+    [0.26, -0.47, -0.22],
 ];
 
 const toppingPositions = [
@@ -105,27 +105,143 @@ const kiwiPieces = [
 
 function Cup() {
     const logoTexture = useTexture(logo);
+    logoTexture.colorSpace = THREE.SRGBColorSpace;
+    logoTexture.minFilter = THREE.LinearFilter;
+    logoTexture.magFilter = THREE.LinearFilter;
+    logoTexture.generateMipmaps = false;
+    logoTexture.needsUpdate = true;
+    const cupTexture = useMemo(() => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 2048;
+        canvas.height = 1024;
 
-    return (
-        <group position={[0, -0.76, 0]}>
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#fffdf8";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+
+        const drawOval = (x, y, width, height, rotation, color) => {
+            context.save();
+            context.translate(x, y);
+            context.rotate(rotation);
+            context.fillStyle = color;
+            context.strokeStyle = "rgba(9, 9, 9, 0.12)";
+            context.lineWidth = 2;
+            context.beginPath();
+            context.ellipse(0, 0, width / 2, height / 2, 0, 0, Math.PI * 2);
+            context.fill();
+            context.stroke();
+            context.restore();
+        };
+
+        const drawDot = (x, y, radius) => {
+            context.fillStyle = "#ec1682";
+            context.strokeStyle = "rgba(9, 9, 9, 0.14)";
+            context.lineWidth = 2;
+            context.beginPath();
+            context.arc(x, y, radius, 0, Math.PI * 2);
+            context.fill();
+            context.stroke();
+        };
+
+        [
+            [80, 170, 210, 112, -0.9, "#ff69a9"],
+            [285, 118, 180, 86, 0.15, "#62d3e8"],
+            [560, 142, 320, 124, -0.42, "#b8d84c"],
+            [1030, 130, 370, 124, -0.18, "#62d3e8"],
+            [1525, 130, 250, 112, 0.62, "#ff69a9"],
+            [1840, 242, 170, 94, 1.2, "#d8fb59"],
+            [110, 575, 290, 104, 0.92, "#49bdd2"],
+            [318, 900, 285, 126, 0.12, "#49bdd2"],
+            [1305, 882, 290, 100, -0.78, "#ffd733"],
+            [1715, 690, 300, 100, -0.95, "#ff69a9"],
+            [1985, 640, 245, 100, 0.7, "#62d3e8"],
+            [1965, 385, 160, 86, -0.3, "#d8fb59"],
+            [885, 270, 120, 56, -0.08, "#62d3e8"],
+            [1230, 300, 130, 60, -0.05, "#b8d84c"],
+            [730, 785, 170, 72, -0.52, "#ffd733"],
+            [1425, 780, 170, 72, 0.48, "#ff69a9"],
+            [930, 900, 210, 82, -0.15, "#49bdd2"],
+        ].forEach(([x, y, width, height, rotation, color]) => {
+            drawOval(x, y, width, height, rotation, color);
+        });
+
+        [
+            [420, 302, 18],
+            [520, 800, 17],
+            [640, 715, 16],
+            [900, 830, 15],
+            [1020, 750, 17],
+            [1230, 820, 16],
+            [1510, 650, 16],
+            [1770, 500, 18],
+            [780, 352, 15],
+            [1110, 364, 15],
+            [860, 694, 14],
+            [1160, 702, 14],
+            [980, 918, 16],
+            [1360, 914, 16],
+        ].forEach(([x, y, radius]) => drawDot(x, y, radius));
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 8;
+        texture.needsUpdate = true;
+
+        return texture;
+    }, [logoTexture]);
+
+        return (
+        <group position={[0, -0.72, 0]} rotation={[0, Math.PI, 0]}>
             <mesh castShadow receiveShadow>
-                <cylinderGeometry args={[0.62, 0.4, 1.02, 128, 1, true]} />
+                <cylinderGeometry args={[0.7, 0.47, 0.95, 160, 1, true]} />
                 <meshPhysicalMaterial
-                    color="#fffef9"
-                    clearcoat={0.35}
+                    color="#fffdf8"
+                    map={cupTexture}
+                    clearcoat={0.28}
                     clearcoatRoughness={0.18}
                     metalness={0}
-                    roughness={0.46}
+                    roughness={0.38}
                     side={THREE.DoubleSide}
                 />
             </mesh>
 
-            <mesh position={[0, 0.12, 0.63]} rotation={[-0.08, 0, 0]}>
-                <planeGeometry args={[0.48, 0.5]} />
+            <mesh position={[0, 0.46, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
+                <torusGeometry args={[0.69, 0.052, 24, 160]} />
+                <meshPhysicalMaterial
+                    color="#ffffff"
+                    clearcoat={0.45}
+                    clearcoatRoughness={0.12}
+                    roughness={0.24}
+                />
+            </mesh>
+
+            <mesh position={[0, 0.435, 0]} receiveShadow>
+                <cylinderGeometry args={[0.6, 0.58, 0.024, 160]} />
+                <meshPhysicalMaterial
+                    color="#ffffff"
+                    clearcoat={0.25}
+                    clearcoatRoughness={0.2}
+                    roughness={0.36}
+                />
+            </mesh>
+
+            <mesh position={[0, 0.422, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[0.4, 0.58, 160]} />
+                <meshBasicMaterial color="#e9e9e5" transparent opacity={0.28} side={THREE.DoubleSide} />
+            </mesh>
+
+            <mesh position={[0, -0.48, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
+                <torusGeometry args={[0.42, 0.017, 14, 96]} />
+                <meshPhysicalMaterial color="#f8f5ef" roughness={0.36} clearcoat={0.18} />
+            </mesh>
+
+            <mesh position={[0, -0.025, -0.672]} rotation={[0.02, Math.PI, 0]} renderOrder={3}>
+                <planeGeometry args={[0.94, 0.54]} />
                 <meshBasicMaterial
                     map={logoTexture}
                     transparent
-                    alphaTest={0.08}
+                    alphaTest={0.14}
+                    depthWrite={false}
                     toneMapped={false}
                 />
             </mesh>

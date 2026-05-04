@@ -26,8 +26,8 @@ export default function Navbar() {
                     <a href="#" className="flex shrink-0 items-center">
                         <img
                             src={logo}
-                            alt="Fomo Froyo"
-                            className="h-11 w-auto object-contain md:h-14"
+                            alt="Yogurtbar"
+                            className="h-14 w-auto object-contain md:h-16 drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)] contrast-125 saturate-110"
                         />
                     </a>
 

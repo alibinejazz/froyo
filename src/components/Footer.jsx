@@ -1,9 +1,23 @@
 import { Camera, Clock, Globe, MapPin, Phone } from "lucide-react";
 import logo from "../assets/logo.png";
 
-const mapQuery = encodeURIComponent(
-  "FOMO Froyo Bukhari Commercial Area Lane 13 Phase 6 DHA Karachi"
-);
+const locations = [
+  {
+    name: "Mohammad Ali Society",
+    address:
+      "Yogurtbar, 30/f Main Commercial Rd, Mohammad Ali Society area MACHS, Karachi, 54670, Pakistan",
+  },
+  {
+    name: "DHA Phase 8",
+    address:
+      "Yogurtbar, Plot no, 15-C Zulfiqar Ave, D.H.A. Phase 8 Zulfiqar & Al Murtaza Commercial Area Phase 8 Defence Housing Authority, Karachi, 75500, Pakistan",
+  },
+  {
+    name: "North Nazimabad",
+    address:
+      "Yogurt Bar, W2PR+PJ5, Block E North Nazimabad Town, Karachi",
+  },
+];
 
 export default function Footer() {
   return (
@@ -18,17 +32,17 @@ export default function Footer() {
               <div className="w-fit shrink-0 rounded-[1.4rem] bg-white p-3 shadow-lg">
                 <img
                   src={logo}
-                  alt="Fomo Froyo"
+                  alt="Yogurtbar"
                   className="h-24 w-24 object-contain"
                 />
               </div>
 
               <div>
                 <p className="text-xl font-black leading-tight">
-                  Fomo Froyo
+                  Yogurtbar
                 </p>
                 <p className="mt-2 max-w-sm font-semibold leading-relaxed text-white/72">
-                  Frozen yogurt, fresh flavours, and feel-good indulgence in DHA
+                  Frozen yogurt, fresh flavours, and feel-good indulgence across
                   Karachi.
                 </p>
               </div>
@@ -41,9 +55,9 @@ export default function Footer() {
                   Visit Us
                 </div>
                 <p className="font-bold leading-relaxed text-white/88">
-                  Bukhari Commercial Area
+                  3 locations in Karachi
                   <br />
-                  Lane 13, Phase 6, DHA, Karachi
+                  Mohammad Ali, DHA Phase 8, and North Nazimabad
                 </p>
               </div>
 
@@ -65,10 +79,10 @@ export default function Footer() {
                 className="inline-flex items-center gap-2 text-white transition hover:text-brand-blue"
               >
                 <Phone size={16} strokeWidth={2.6} />
-                0333-3999310
+                0307-3186135
               </a>
               <a
-                href="https://instagram.com/fomofroyo"
+                href="https://instagram.com/yogurtbar"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-white transition hover:text-brand-blue"
@@ -76,43 +90,51 @@ export default function Footer() {
                 <Camera size={16} strokeWidth={2.6} />
                 Instagram
               </a>
-              <a
-                href="https://fomofroyo.com"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-white transition hover:text-brand-blue"
-              >
-                <Globe size={16} strokeWidth={2.6} />
-                Website
-              </a>
             </div>
           </div>
-          <div>
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <div>
-                <p className="font-black text-brand-blue">Find Us</p>
-                <p className="mt-1 text-sm font-semibold text-white/65">
-                  Exact location on Google Maps
-                </p>
-              </div>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-brand-blue px-4 py-2 text-xs font-black text-brand-purple transition hover:bg-white"
-              >
-                Open Maps
-              </a>
+          <div className="space-y-4">
+            <div>
+              <p className="font-black text-brand-blue">Find Us</p>
+              <p className="mt-1 text-sm font-semibold text-white/65">
+                Three Yogurtbar locations on Google Maps
+              </p>
             </div>
 
-            <div className="overflow-hidden rounded-[1.4rem] shadow-brand ring-1 ring-white/15">
-              <iframe
-                title="FOMO Froyo Bukhari Commercial Area map"
-                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-                className="h-[230px] w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            <div className="grid gap-4 md:grid-cols-2">
+              {locations.map((location, index) => {
+                const mapQuery = encodeURIComponent(location.address);
+
+                return (
+                  <div
+                    key={location.name}
+                    className={`overflow-hidden rounded-[1.25rem] bg-white/5 ring-1 ring-white/15 ${
+                      index === 2 ? "md:col-span-2" : ""
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3 px-4 py-3">
+                      <p className="text-sm font-black text-brand-blue">
+                        {location.name}
+                      </p>
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-full bg-brand-blue px-3 py-1.5 text-[11px] font-black text-brand-purple transition hover:bg-white"
+                      >
+                        Open
+                      </a>
+                    </div>
+
+                    <iframe
+                      title={`${location.name} map`}
+                      src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+                      className="h-[165px] w-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

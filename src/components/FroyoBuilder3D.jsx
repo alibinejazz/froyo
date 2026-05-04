@@ -5,28 +5,28 @@ import FroyoScene from "./FroyoScene";
 
 const flavours = [
   {
-    id: "green-apple",
-    name: "Green Applelicious",
-    color: "#9adf4f",
+    id: "bubble-gum",
+    name: "Bubble Gum",
+    color: "#f58ec4",
   },
   {
     id: "blueberry",
-    name: "Berry Blue Rush",
-    color: "#7fc7f3",
+    name: "Blueberry",
+    color: "#9091dd",
   },
   {
     id: "strawberry",
-    name: "Strawberry Pop",
+    name: "Strawberry",
     color: "#f56ba6",
   },
   {
     id: "mango",
-    name: "Mango Tango",
+    name: "Mango",
     color: "#ffc44d",
   },
   {
-    id: "choco",
-    name: "Choco Loco",
+    id: "chocolate",
+    name: "Chocolate",
     color: "#9b6245",
   },
 ];
@@ -97,11 +97,11 @@ export default function FroyoBuilder3D() {
           </p>
 
           <h2 className="mt-3 text-4xl font-black tracking-tight text-brand-purple md:text-6xl">
-            Build it in 3D.
+            Yogurt Playground.
           </h2>
 
           <p className="mt-4 text-lg text-brand-muted">
-            Choose your flavour, add toppings, and watch your froyo cup come to
+            Choose your flavour, add toppings, and watch your yogurt cup come to
             life.
           </p>
         </div>

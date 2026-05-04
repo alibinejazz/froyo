@@ -15,7 +15,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             className="text-sm font-black uppercase tracking-[0.35em] text-brand-magenta"
           >
-            Fomo Froyo • Fresh Flavours
+            Yogurtbar • Fresh Flavours
           </motion.p>
 
           <motion.h1
@@ -36,7 +36,7 @@ export default function Hero() {
             transition={{ delay: 0.2 }}
             className="mt-6 text-lg md:text-xl text-brand-muted max-w-xl"
           >
-            A bold, colourful froyo experience with classic flavours, seasonal
+            A bold, colourful frozen yogurt experience with classic flavours, seasonal
             specials, sugar-free options, matcha drinks, iced teas, and coolers.
           </motion.p>
 
@@ -72,7 +72,7 @@ export default function Hero() {
             <div className="rounded-[2.5rem] bg-gradient-to-br from-brand-ice via-white to-brand-lavender min-h-[430px] flex flex-col items-center justify-center text-center p-8">
               <img
                 src={logo}
-                alt="Fomo Froyo"
+                alt="Yogurtbar"
                 className="w-64 md:w-80 object-contain drop-shadow-xl"
               />
 
@@ -81,7 +81,7 @@ export default function Hero() {
               </h3>
 
               <p className="mt-3 text-brand-muted font-semibold">
-                Choose your froyo, add toppings, pour your sauce, and enjoy.
+                Choose your yogurt, add toppings, pour your sauce, and enjoy.
               </p>
 
               <div className="mt-8 grid grid-cols-3 gap-3 w-full">
@@ -99,7 +99,7 @@ export default function Hero() {
 
           <div className="absolute -bottom-6 -left-6 rounded-3xl bg-brand-purple text-white px-6 py-4 shadow-xl border-4 border-white">
             <p className="font-black text-2xl">Rs 3/gram</p>
-            <p className="text-sm text-brand-blue">Self-service froyo</p>
+            <p className="text-sm text-brand-blue">Self-service yogurt</p>
           </div>
         </motion.div>
       </div>
