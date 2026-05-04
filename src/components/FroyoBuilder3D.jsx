@@ -118,7 +118,7 @@ export default function FroyoBuilder3D() {
                   <button
                     key={flavour.id}
                     onClick={() => toggleFlavour(flavour)}
-                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-4 font-black transition ${selectedFlavours.some((item) => item.id === flavour.id)
+                    className={`flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-4 font-black transition ${selectedFlavours.some((item) => item.id === flavour.id)
                         ? "bg-brand-purple text-white"
                         : "bg-brand-ice text-brand-purple hover:bg-brand-lavender"
                       }`}
@@ -167,7 +167,7 @@ export default function FroyoBuilder3D() {
 
               <button
                 onClick={reset}
-                className="mt-5 w-full rounded-full bg-brand-magenta py-3 font-black text-white transition hover:bg-brand-purple"
+                className="mt-5 w-full rounded-full bg-brand-magenta py-3 font-black text-white transition hover:bg-brand-purple cursor-pointer"
               >
                 Reset Cup
               </button>
