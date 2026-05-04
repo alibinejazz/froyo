@@ -51,7 +51,7 @@ export default function Outlets() {
           </h2>
 
           <p className="mt-4 text-lg text-brand-muted">
-            Not just froyo — it’s colour, mood, and moments you actually
+            Not just froyo,  it’s colour, mood, and moments you actually
             remember.
           </p>
         </motion.div>

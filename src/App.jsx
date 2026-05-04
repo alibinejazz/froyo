@@ -5,7 +5,6 @@ import MenuSection from "./components/MenuSection";
 import WhyFroyo from "./components/WhyFroyo";
 import Footer from "./components/Footer";
 import Outlets from "./components/Outlets";
-import FroyoBuilder from "./components/FroyoBuilder3D";
 
 import {
   classicFlavours,

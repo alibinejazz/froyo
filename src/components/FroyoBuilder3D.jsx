@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { IceCreamBowl, Sparkles } from "lucide-react";
 import FroyoScene from "./FroyoScene";
-import baseCup from "../assets/cup-base.png"
 
 const flavours = [
+  {
+    id: "green-apple",
+    name: "Green Applelicious",
+    color: "#9adf4f",
+  },
   {
     id: "blueberry",
     name: "Berry Blue Rush",
@@ -29,22 +35,55 @@ const toppings = [
   { id: "pomegranate", name: "Pomegranate" },
   { id: "blueberries", name: "Blueberries" },
   { id: "strawberry", name: "Strawberry" },
+  { id: "kiwi", name: "Kiwi" },
   { id: "sprinkles", name: "Sprinkles" },
 ];
 
 export default function FroyoBuilder3D() {
-  const [selectedFlavour, setSelectedFlavour] = useState(flavours[1]);
+  const [selectedFlavours, setSelectedFlavours] = useState([]);
   const [selectedToppings, setSelectedToppings] = useState([]);
+  const [toppingWarning, setToppingWarning] = useState("");
 
-  const addTopping = (topping) => {
-    if (selectedToppings.some((item) => item.id === topping.id)) return;
-    setSelectedToppings((prev) => [...prev, topping]);
+  const toggleFlavour = (flavour) => {
+    const active = selectedFlavours.some((item) => item.id === flavour.id);
+    const nextFlavours = active
+      ? selectedFlavours.filter((item) => item.id !== flavour.id)
+      : [...selectedFlavours, flavour];
+
+    setSelectedFlavours(nextFlavours);
+    setToppingWarning("");
+
+    if (nextFlavours.length === 0) {
+      setSelectedToppings([]);
+    }
+  };
+
+  const toggleTopping = (topping) => {
+    if (selectedFlavours.length === 0) {
+      setToppingWarning("Oopsie swirl first! Add a yogurt flavour before toppings.");
+      return;
+    }
+
+    setSelectedToppings((prev) =>
+      prev.some((item) => item.id === topping.id)
+        ? prev.filter((item) => item.id !== topping.id)
+        : [...prev, topping]
+    );
+    setToppingWarning("");
   };
 
   const reset = () => {
-    setSelectedFlavour(flavours[1]);
+    setSelectedFlavours([]);
     setSelectedToppings([]);
+    setToppingWarning("");
   };
+
+  useEffect(() => {
+    if (!toppingWarning) return undefined;
+
+    const timeout = setTimeout(() => setToppingWarning(""), 2600);
+    return () => clearTimeout(timeout);
+  }, [toppingWarning]);
 
   return (
     <section
@@ -67,7 +106,7 @@ export default function FroyoBuilder3D() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[360px_1fr]">
+        <div className="mt-14 grid items-stretch gap-10 lg:grid-cols-[360px_1fr]">
           <div className="space-y-6">
             <div className="rounded-[2rem] border border-brand-blue/20 bg-white p-6 shadow-xl">
               <h3 className="text-2xl font-black text-brand-purple">
@@ -78,8 +117,8 @@ export default function FroyoBuilder3D() {
                 {flavours.map((flavour) => (
                   <button
                     key={flavour.id}
-                    onClick={() => setSelectedFlavour(flavour)}
-                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-4 font-black transition ${selectedFlavour.id === flavour.id
+                    onClick={() => toggleFlavour(flavour)}
+                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-4 font-black transition ${selectedFlavours.some((item) => item.id === flavour.id)
                         ? "bg-brand-purple text-white"
                         : "bg-brand-ice text-brand-purple hover:bg-brand-lavender"
                       }`}
@@ -104,14 +143,18 @@ export default function FroyoBuilder3D() {
                   const active = selectedToppings.some(
                     (item) => item.id === topping.id
                   );
+                  const needsYogurt = selectedFlavours.length === 0;
 
                   return (
                     <button
                       key={topping.id}
-                      onClick={() => addTopping(topping)}
+                      onClick={() => toggleTopping(topping)}
+                      aria-disabled={needsYogurt}
                       className={`rounded-2xl border px-4 py-4 text-left transition ${active
                           ? "border-brand-magenta bg-brand-lavender"
-                          : "border-brand-blue/20 bg-brand-ice hover:bg-brand-lavender"
+                          : needsYogurt
+                            ? "border-brand-blue/10 bg-brand-ice/70 opacity-70 hover:border-brand-magenta/30 hover:bg-brand-lavender/70"
+                            : "border-brand-blue/20 bg-brand-ice hover:bg-brand-lavender"
                         }`}
                     >
                       <span className="text-sm font-black text-brand-purple">
@@ -131,20 +174,61 @@ export default function FroyoBuilder3D() {
             </div>
           </div>
 
-          <div className="relative h-[720px] overflow-hidden rounded-[3rem] border border-brand-blue/20 bg-white shadow-hero">
-            <div className="absolute left-10 top-10 h-72 w-72 rounded-full bg-brand-blue/25 blur-3xl" />
-            <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-brand-magenta/20 blur-3xl" />
+          <div className="relative min-h-[520px] self-stretch overflow-hidden rounded-[3rem] border border-brand-blue/20 bg-white shadow-hero lg:min-h-0">
+            <div className="absolute left-10 top-10 z-0 h-72 w-72 rounded-full bg-brand-blue/25 blur-3xl" />
+            <div className="absolute bottom-10 right-10 z-0 h-72 w-72 rounded-full bg-brand-magenta/20 blur-3xl" />
+
+            <AnimatePresence>
+              {toppingWarning && (
+                <motion.div
+                  initial={{ opacity: 0, y: -18, scale: 0.92 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transition: { type: "spring", stiffness: 420, damping: 22 },
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: -12,
+                    scale: 0.95,
+                    transition: { duration: 0.18 },
+                  }}
+                  aria-live="polite"
+                  className="absolute left-1/2 top-7 z-30 w-[min(88%,420px)] -translate-x-1/2"
+                >
+                  <div className="relative overflow-hidden rounded-[1.75rem] border border-brand-magenta/25 bg-white/95 p-4 shadow-hero backdrop-blur-xl mt-10">
+                    <div className="absolute -right-8 -top-10 h-24 w-24 rounded-full bg-brand-blue/25 blur-2xl" />
+                    <div className="absolute -bottom-10 left-8 h-24 w-24 rounded-full bg-brand-magenta/20 blur-2xl" />
+
+                    <div className="relative flex items-center gap-4">
+                      <motion.div
+                        animate={{ rotate: [-5, 5, -5], y: [0, -2, 0] }}
+                        transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-lavender text-brand-magenta shadow-md"
+                      >
+                        <IceCreamBowl size={30} strokeWidth={2.4} />
+                      </motion.div>
+
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.18em] text-brand-magenta">
+                          <Sparkles size={15} strokeWidth={2.6} />
+                          Swirl first
+                        </div>
+                        <p className="mt-1 text-base font-black leading-snug text-brand-purple">
+                          {toppingWarning}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <FroyoScene
-              flavour={selectedFlavour}
+              flavours={selectedFlavours}
               selectedToppings={selectedToppings}
             />
-
-            <img
-  src={baseCup}
-  alt="Fomo Froyo Cup"
-  className="pointer-events-none absolute left-1/2 bottom-[72px] z-1 w-[430px] -translate-x-1/2 object-contain drop-shadow-2xl"
-/>
           </div>
         </div>
       </div>

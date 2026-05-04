@@ -1,229 +1,269 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
-    Environment,
     ContactShadows,
+    Environment,
     OrbitControls,
-    Text,
-    Float,
+    useTexture,
 } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import logo from "../assets/logo.png";
+
+const fallbackPosition = [0.16, -0.3, -0.22];
+const flavourPositions = [
+    [0, -0.45, -0.2],
+    [-0.12, -0.47, -0.2],
+    [0.12, -0.47, -0.2],
+    [-0.08, -0.28, -0.22],
+    [0.16, -0.3, -0.22],
+];
+
+const toppingPositions = [
+    [-0.08, -0.3, 0.14],
+    [0.08, -0.28, 0.13],
+    [0.02, -0.18, 0.13],
+    [-0.12, -0.23, 0.16],
+    [0.12, -0.34, 0.16],
+];
+
+const sprinklePieces = [
+    [-0.16, 0.01, 0.15, 0.2],
+    [-0.09, 0.07, 0.12, -0.45],
+    [0.01, 0, 0.17, 0.82],
+    [0.08, 0.08, 0.11, -0.1],
+    [0.15, -0.01, 0.14, 0.55],
+    [-0.05, 0.15, 0.08, -0.85],
+    [0.11, 0.17, 0.07, 0.34],
+    [-0.13, 0.18, 0.08, 0.72],
+    [0, 0.22, 0.05, -0.3],
+    [-0.07, 0.26, 0.03, 0.5],
+    [0.07, 0.27, 0.03, -0.62],
+    [0.02, 0.32, 0.01, 0.14],
+    [-0.18, 0.11, 0.09, -0.22],
+    [0.18, 0.12, 0.09, 0.9],
+    [-0.02, 0.08, 0.18, -0.7],
+];
+
+const blueberryPieces = [
+    [-0.11, 0, 0.04, 0.044],
+    [-0.04, 0.03, 0.09, 0.051],
+    [0.04, 0, 0.04, 0.046],
+    [0.1, 0.03, 0.1, 0.053],
+    [0.02, 0.07, 0.13, 0.043],
+];
+
+const pomegranatePieces = [
+    [-0.11, -0.02, 0.04],
+    [-0.07, 0.02, 0.09],
+    [-0.03, -0.02, 0.13],
+    [0.03, 0.03, 0.08],
+    [0.08, -0.01, 0.12],
+    [0.12, 0.03, 0.05],
+    [-0.08, 0.07, 0.13],
+    [0.03, 0.09, 0.14],
+    [0.09, 0.07, 0.1],
+    [-0.02, 0.12, 0.08],
+    [0.13, 0.11, 0.04],
+    [-0.13, 0.1, 0.06],
+];
+
+const strawberryPieces = [
+    {
+        position: [-0.11, 0, 0.07],
+        rotation: [0.2, -0.45, -0.28],
+        scale: [0.58, 0.46, 0.26],
+    },
+    {
+        position: [0.02, 0.04, 0.12],
+        rotation: [0.1, 0.25, 0.16],
+        scale: [0.52, 0.42, 0.22],
+    },
+    {
+        position: [0.11, -0.02, 0.07],
+        rotation: [0.25, 0.55, 0.34],
+        scale: [0.48, 0.38, 0.22],
+    },
+];
+
+const kiwiPieces = [
+    {
+        position: [-0.11, 0, 0.08],
+        rotation: [1.15, -0.25, -0.38],
+        scale: 0.78,
+    },
+    {
+        position: [0.02, 0.05, 0.13],
+        rotation: [1.05, 0.18, 0.16],
+        scale: 0.7,
+    },
+    {
+        position: [0.12, -0.03, 0.08],
+        rotation: [1.2, 0.32, 0.42],
+        scale: 0.66,
+    },
+];
 
 function Cup() {
+    const logoTexture = useTexture(logo);
+
     return (
-        <group position={[0, -1.15, 0]}>
-            {/* cup body */}
+        <group position={[0, -0.76, 0]}>
             <mesh castShadow receiveShadow>
-                <cylinderGeometry args={[1.18, 0.82, 1.9, 96, 1, true]} />
+                <cylinderGeometry args={[0.62, 0.4, 1.02, 128, 1, true]} />
                 <meshPhysicalMaterial
-                    color="#ffffff"
-                    roughness={0.38}
-                    metalness={0}
+                    color="#fffef9"
                     clearcoat={0.35}
-                    clearcoatRoughness={0.25}
+                    clearcoatRoughness={0.18}
+                    metalness={0}
+                    roughness={0.46}
                     side={THREE.DoubleSide}
                 />
             </mesh>
 
-            {/* blue lower band */}
-            <mesh position={[0, -0.55, 0.01]} castShadow>
-                <cylinderGeometry args={[1.12, 0.88, 0.42, 96, 1, true]} />
-                <meshStandardMaterial
-                    color="#78bff0"
-                    roughness={0.42}
-                    side={THREE.DoubleSide}
+            <mesh position={[0, 0.12, 0.63]} rotation={[-0.08, 0, 0]}>
+                <planeGeometry args={[0.48, 0.5]} />
+                <meshBasicMaterial
+                    map={logoTexture}
+                    transparent
+                    alphaTest={0.08}
+                    toneMapped={false}
                 />
             </mesh>
-
-            {/* rim */}
-            <mesh position={[0, 0.96, 0]} castShadow receiveShadow>
-                <torusGeometry args={[1.2, 0.075, 24, 128]} />
-                <meshPhysicalMaterial color="#ffffff" roughness={0.25} clearcoat={0.5} />
-            </mesh>
-
-            {/* inside shadow */}
-            <mesh position={[0, 0.9, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                <circleGeometry args={[1.06, 96]} />
-                <meshStandardMaterial color="#f4fbff" roughness={0.7} />
-            </mesh>
-
-            {/* logo text approximation */}
-            <group position={[0, -0.08, 1.02]} rotation={[0, 0, 0]}>
-                <Text
-                    fontSize={0.26}
-                    fontWeight={900}
-                    color="#31246f"
-                    anchorX="center"
-                    anchorY="middle"
-                    outlineWidth={0.005}
-                    outlineColor="#31246f"
-                >
-                    FOMO
-                </Text>
-
-                <Text
-                    position={[0, -0.28, 0]}
-                    fontSize={0.26}
-                    fontWeight={900}
-                    color="#31246f"
-                    anchorX="center"
-                    anchorY="middle"
-                    outlineWidth={0.005}
-                    outlineColor="#31246f"
-                >
-                    FROYO
-                </Text>
-
-                <mesh position={[0.02, 0.03, 0.01]}>
-                    <boxGeometry args={[0.15, 0.45, 0.015]} />
-                    <meshStandardMaterial color="#78bff0" />
-                </mesh>
-            </group>
         </group>
     );
 }
 
-function YogurtSwirl({ flavour }) {
+function YogurtScoop({ flavour, position, delay = 0 }) {
     const group = useRef();
-    const [visibleScale, setVisibleScale] = useState(0);
+    const scale = useRef(0.16);
 
     useEffect(() => {
-        setVisibleScale(0);
-        const timeout = setTimeout(() => setVisibleScale(1), 50);
-        return () => clearTimeout(timeout);
-    }, [flavour.id]);
-
-    useFrame((_, delta) => {
         if (!group.current) return;
-        const target = visibleScale;
-        group.current.scale.lerp(new THREE.Vector3(target, target, target), delta * 4);
-        group.current.rotation.y += delta * 0.18;
+        group.current.position.set(position[0], 2.72 + delay * 0.55, position[2]);
+        group.current.scale.setScalar(0.16);
+        scale.current = 0.16;
+    }, [delay, flavour.id, position]);
+
+    useFrame((state, delta) => {
+        if (!group.current) return;
+
+        const t = state.clock.elapsedTime - delay;
+        const started = t > 0;
+        const targetY = started ? position[1] : 2.72 + delay * 0.55;
+
+        group.current.position.y = THREE.MathUtils.damp(
+            group.current.position.y,
+            targetY,
+            6.2,
+            delta
+        );
+
+        scale.current = THREE.MathUtils.damp(scale.current, started ? 1 : 0.16, 5.6, delta);
+        group.current.scale.setScalar(scale.current);
+
+        if (t > 0 && t < 1.4) {
+            group.current.rotation.y += delta * 0.2;
+        }
     });
 
     const material = useMemo(
         () =>
             new THREE.MeshPhysicalMaterial({
                 color: flavour.color,
-                roughness: 0.28,
+                clearcoat: 0.7,
+                clearcoatRoughness: 0.24,
                 metalness: 0,
-                clearcoat: 0.55,
-                clearcoatRoughness: 0.18,
-                sheen: 0.35,
+                roughness: 0.36,
+                sheen: 0.6,
             }),
         [flavour.color]
     );
 
     return (
-        <group ref={group} position={[0, -0.35, 0]} scale={[0.78, 0.78, 0.78]}>
-
-            {/* base layer (inside cup) */}
-            <mesh position={[0, 0.4, 0]} scale={[1.05, 0.28, 0.95]} castShadow material={material}>
-                <sphereGeometry args={[1.02, 96, 48]} />
+        <group ref={group} position={[position[0], 2.72, position[2]]} scale={0.16}>
+            <mesh position={[0, 0.13, 0]} scale={[0.36, 0.13, 0.32]} castShadow material={material}>
+                <sphereGeometry args={[0.92, 96, 48]} />
             </mesh>
 
-            {/* mid layer */}
-            <mesh position={[0.02, 0.7, 0]} scale={[0.9, 0.32, 0.85]} castShadow material={material}>
-                <sphereGeometry args={[0.76, 96, 48]} />
+            <mesh position={[0.03, 0.27, 0]} scale={[0.34, 0.17, 0.3]} castShadow material={material}>
+                <sphereGeometry args={[0.7, 96, 48]} />
             </mesh>
 
-            {/* upper layer */}
-            <mesh position={[-0.02, 0.95, 0]} scale={[0.75, 0.38, 0.8]} castShadow material={material}>
-                <sphereGeometry args={[0.55, 96, 48]} />
+            <mesh position={[-0.02, 0.41, 0]} scale={[0.3, 0.19, 0.27]} castShadow material={material}>
+                <sphereGeometry args={[0.5, 96, 48]} />
             </mesh>
 
-            {/* tip (small, not huge spike) */}
-            <mesh position={[0.02, 1.15, 0]} scale={[0.7, 0.7, 0.7]} castShadow material={material}>
-                <coneGeometry args={[0.28, 0.55, 64]} />
+            <mesh position={[0.02, 0.53, 0]} scale={[0.2, 0.14, 0.19]} castShadow material={material}>
+                <sphereGeometry args={[0.48, 64, 32]} />
             </mesh>
 
-            {/* highlight 1 */}
-            <mesh position={[-0.18, 0.78, 0.45]} rotation={[0.5, 0, -0.2]}>
-                <torusGeometry args={[0.28, 0.02, 16, 64, Math.PI * 1.1]} />
-                <meshBasicMaterial color="#ffffff" transparent opacity={0.25} />
-            </mesh>
-
-            {/* highlight 2 */}
-            <mesh position={[-0.22, 0.52, 0.5]} rotation={[0.45, 0, -0.25]}>
-                <torusGeometry args={[0.36, 0.025, 16, 64, Math.PI * 1.1]} />
-                <meshBasicMaterial color="#ffffff" transparent opacity={0.2} />
+            <mesh position={[0.03, 0.66, 0]} rotation={[0, 0, -0.18]} scale={[0.23, 0.34, 0.23]} castShadow material={material}>
+                <coneGeometry args={[0.16, 0.34, 64]} />
             </mesh>
 
         </group>
     );
 }
 
-function PourStream({ flavour }) {
-    const ref = useRef();
-
-    useEffect(() => {
-        if (!ref.current) return;
-        ref.current.scale.y = 0;
-    }, [flavour.id]);
-
-    useFrame((state) => {
-        if (!ref.current) return;
-        const t = state.clock.elapsedTime % 2.2;
-        const active = t < 1.1;
-        ref.current.visible = active;
-        ref.current.scale.y = THREE.MathUtils.lerp(
-            ref.current.scale.y,
-            active ? 1 : 0,
-            0.08
-        );
-    });
-
+function YogurtMix({ flavours }) {
     return (
-        <mesh ref={ref} position={[0, 2.05, 0]} castShadow>
-            <cylinderGeometry args={[0.07, 0.055, 1.2, 32]} />
-            <meshPhysicalMaterial
-                color={flavour.color}
-                roughness={0.25}
-                clearcoat={0.45}
-            />
-        </mesh>
+        <>
+            {flavours.map((flavour, index) => {
+                const position = flavourPositions[index] || fallbackPosition;
+                const delay = index * 0.26;
+
+                return (
+                    <group key={flavour.id}>
+                        <YogurtScoop flavour={flavour} position={position} delay={delay} />
+                    </group>
+                );
+            })}
+        </>
     );
 }
 
 function ToppingMesh({ type, position, delay = 0 }) {
     const ref = useRef();
-    const [dropped, setDropped] = useState(false);
-
     useEffect(() => {
-        setDropped(false);
-        const timeout = setTimeout(() => setDropped(true), 120 + delay);
-        return () => clearTimeout(timeout);
-    }, [type, delay]);
+        if (!ref.current) return;
+        ref.current.position.set(position[0], 3.15, position[2]);
+    }, [delay, position, type]);
 
-    useFrame((_, delta) => {
+    useFrame((state, delta) => {
         if (!ref.current) return;
 
-        const targetY = dropped ? position[1] : 3.2;
-        ref.current.position.y = THREE.MathUtils.lerp(
-            ref.current.position.y,
-            targetY,
-            delta * 5
-        );
+        const targetY = state.clock.elapsedTime > 1.15 + delay / 1000 ? position[1] : 3.15;
+        ref.current.position.y = THREE.MathUtils.damp(ref.current.position.y, targetY, 5, delta);
 
-        ref.current.rotation.x += delta * 1.2;
-        ref.current.rotation.y += delta * 0.9;
+        if (state.clock.elapsedTime < 1.45 + delay / 1000) {
+            ref.current.rotation.x += delta * 1.2;
+            ref.current.rotation.y += delta * 0.9;
+        }
     });
 
     if (type === "blueberries") {
         return (
-            <group ref={ref} position={[position[0], 3.2, position[2]]}>
-                {[0, 1, 2].map((i) => (
-                    <mesh
-                        key={i}
-                        position={[i * 0.12 - 0.12, 0, (i % 2) * 0.08]}
-                        castShadow
-                    >
-                        <sphereGeometry args={[0.09, 32, 16]} />
-                        <meshPhysicalMaterial
-                            color="#283d9b"
-                            roughness={0.45}
-                            clearcoat={0.4}
-                        />
-                    </mesh>
+            <group ref={ref} position={[position[0], 3.15, position[2]]}>
+                {blueberryPieces.map(([x, y, z, size], i) => (
+                    <group key={i} position={[x, y, z]}>
+                        <mesh castShadow>
+                            <sphereGeometry args={[size, 48, 28]} />
+                            <meshPhysicalMaterial
+                                color={i % 2 === 0 ? "#17285f" : "#1f3478"}
+                                clearcoat={0.7}
+                                clearcoatRoughness={0.16}
+                                roughness={0.36}
+                            />
+                        </mesh>
+                        <mesh position={[-size * 0.18, size * 0.28, size * 0.58]} scale={[1, 0.45, 0.45]}>
+                            <sphereGeometry args={[size * 0.28, 20, 10]} />
+                            <meshBasicMaterial color="#ffffff" transparent opacity={0.22} />
+                        </mesh>
+                        <mesh position={[size * 0.12, size * 0.1, size * 0.82]} scale={[1, 1, 0.25]}>
+                            <sphereGeometry args={[size * 0.22, 20, 10]} />
+                            <meshStandardMaterial color="#0d1a45" roughness={0.7} />
+                        </mesh>
+                    </group>
                 ))}
             </group>
         );
@@ -231,22 +271,20 @@ function ToppingMesh({ type, position, delay = 0 }) {
 
     if (type === "pomegranate") {
         return (
-            <group ref={ref} position={[position[0], 3.2, position[2]]}>
-                {Array.from({ length: 6 }).map((_, i) => (
+            <group ref={ref} position={[position[0], 3.15, position[2]]}>
+                {pomegranatePieces.map(([x, y, z], i) => (
                     <mesh
                         key={i}
-                        position={[
-                            Math.cos(i) * 0.12,
-                            Math.sin(i * 1.7) * 0.04,
-                            Math.sin(i) * 0.12,
-                        ]}
+                        position={[x, y, z]}
+                        scale={[1, 0.82, 0.92]}
                         castShadow
                     >
-                        <sphereGeometry args={[0.055, 24, 12]} />
+                        <sphereGeometry args={[0.026 + (i % 3) * 0.003, 28, 14]} />
                         <meshPhysicalMaterial
-                            color="#a60822"
-                            roughness={0.25}
-                            clearcoat={0.75}
+                            color={["#b90e31", "#d21f45", "#8f0825"][i % 3]}
+                            clearcoat={0.82}
+                            clearcoatRoughness={0.12}
+                            roughness={0.24}
                         />
                     </mesh>
                 ))}
@@ -256,35 +294,118 @@ function ToppingMesh({ type, position, delay = 0 }) {
 
     if (type === "strawberry") {
         return (
-            <mesh ref={ref} position={[position[0], 3.2, position[2]]} castShadow>
-                <sphereGeometry args={[0.14, 32, 16]} />
-                <meshPhysicalMaterial color="#e11d48" roughness={0.35} clearcoat={0.45} />
-            </mesh>
+            <group ref={ref} position={[position[0], 3.15, position[2]]}>
+                {strawberryPieces.map((piece, pieceIndex) => (
+                    <group
+                        key={pieceIndex}
+                        position={piece.position}
+                        rotation={piece.rotation}
+                        scale={piece.scale}
+                    >
+                        <mesh castShadow>
+                            <sphereGeometry args={[0.11, 48, 24]} />
+                            <meshPhysicalMaterial
+                                color={pieceIndex === 1 ? "#ef2850" : "#d9163f"}
+                                clearcoat={0.62}
+                                clearcoatRoughness={0.2}
+                                roughness={0.42}
+                            />
+                        </mesh>
+                        <mesh position={[0, -0.08, 0]} scale={[0.9, 0.75, 0.8]} castShadow>
+                            <coneGeometry args={[0.11, 0.15, 48]} />
+                            <meshPhysicalMaterial
+                                color={pieceIndex === 1 ? "#ef2850" : "#d9163f"}
+                                clearcoat={0.62}
+                                clearcoatRoughness={0.2}
+                                roughness={0.42}
+                            />
+                        </mesh>
+                        <mesh position={[0, 0.11, 0]} rotation={[0, 0, 0.2]} scale={[1, 0.45, 0.55]}>
+                            <sphereGeometry args={[0.038, 18, 8]} />
+                            <meshStandardMaterial color="#2f8f4e" roughness={0.62} />
+                        </mesh>
+                        {Array.from({ length: 10 }).map((_, i) => (
+                            <mesh
+                                key={i}
+                                position={[
+                                    (Math.sin(i * 1.7) * 0.034),
+                                    0.03 - i * 0.009,
+                                    0.09,
+                                ]}
+                                rotation={[0, 0, i * 0.2]}
+                                scale={[1, 0.5, 0.32]}
+                            >
+                                <sphereGeometry args={[0.005, 8, 6]} />
+                                <meshBasicMaterial color="#ffd88a" />
+                            </mesh>
+                        ))}
+                    </group>
+                ))}
+            </group>
+        );
+    }
+
+    if (type === "kiwi") {
+        return (
+            <group ref={ref} position={[position[0], 3.15, position[2]]}>
+                {kiwiPieces.map((piece, pieceIndex) => (
+                    <group
+                        key={pieceIndex}
+                        position={piece.position}
+                        rotation={piece.rotation}
+                        scale={piece.scale}
+                    >
+                        <mesh castShadow>
+                            <cylinderGeometry args={[0.085, 0.085, 0.018, 48]} />
+                            <meshPhysicalMaterial color="#8a5a2b" roughness={0.62} clearcoat={0.18} />
+                        </mesh>
+                        <mesh position={[0, 0.011, 0]} castShadow>
+                            <cylinderGeometry args={[0.072, 0.072, 0.012, 48]} />
+                            <meshPhysicalMaterial color="#8ed23b" roughness={0.45} clearcoat={0.28} />
+                        </mesh>
+                        <mesh position={[0, 0.019, 0]} castShadow>
+                            <cylinderGeometry args={[0.027, 0.027, 0.006, 32]} />
+                            <meshStandardMaterial color="#f3f2c4" roughness={0.5} />
+                        </mesh>
+                        {Array.from({ length: 12 }).map((_, i) => {
+                            const angle = (i / 12) * Math.PI * 2;
+
+                            return (
+                                <mesh
+                                    key={i}
+                                    position={[
+                                        Math.cos(angle) * 0.045,
+                                        0.024,
+                                        Math.sin(angle) * 0.045,
+                                    ]}
+                                    scale={[1, 0.5, 0.7]}
+                                >
+                                    <sphereGeometry args={[0.0045, 8, 6]} />
+                                    <meshBasicMaterial color="#1d1a16" />
+                                </mesh>
+                            );
+                        })}
+                    </group>
+                ))}
+            </group>
         );
     }
 
     return (
-        <group ref={ref} position={[position[0], 3.2, position[2]]}>
-            {Array.from({ length: 12 }).map((_, i) => (
+        <group ref={ref} position={[position[0], 3.15, position[2]]}>
+            {sprinklePieces.map(([x, y, z, angle], i) => (
                 <mesh
                     key={i}
-                    position={[
-                        (Math.random() - 0.5) * 0.75,
-                        0,
-                        (Math.random() - 0.5) * 0.5,
-                    ]}
-                    rotation={[
-                        Math.random() * Math.PI,
-                        Math.random() * Math.PI,
-                        Math.random() * Math.PI,
-                    ]}
+                    position={[x, y, z]}
+                    rotation={[Math.PI / 2.15, 0.18, angle]}
                     castShadow
                 >
-                    <cylinderGeometry args={[0.012, 0.012, 0.16, 12]} />
-                    <meshStandardMaterial
-                        color={
-                            ["#ef4444", "#facc15", "#22c55e", "#38bdf8", "#a855f7"][i % 5]
-                        }
+                    <capsuleGeometry args={[0.009, 0.065, 5, 10]} />
+                    <meshPhysicalMaterial
+                        color={["#f51ab7", "#16bfd1", "#f5c400", "#f8f8f8"][i % 4]}
+                        clearcoat={0.45}
+                        clearcoatRoughness={0.2}
+                        roughness={0.38}
                     />
                 </mesh>
             ))}
@@ -293,20 +414,13 @@ function ToppingMesh({ type, position, delay = 0 }) {
 }
 
 function Toppings({ selectedToppings }) {
-    const positions = [
-  [-0.32, 0.55, 0.48],
-  [0.28, 0.58, 0.44],
-  [0.02, 0.78, 0.46],
-  [-0.04, 0.42, 0.55],
-];
-
     return (
         <>
             {selectedToppings.map((item, index) => (
                 <ToppingMesh
                     key={item.id}
                     type={item.id}
-                    position={positions[index] || [0, 1, 0.5]}
+                    position={toppingPositions[index] || [0, 0.2, 0.55]}
                     delay={index * 120}
                 />
             ))}
@@ -314,66 +428,56 @@ function Toppings({ selectedToppings }) {
     );
 }
 
-function SceneContent({ flavour, selectedToppings }) {
+function SceneContent({ flavours, selectedToppings }) {
     return (
         <>
             <color attach="background" args={["#ffffff"]} />
 
-            <ambientLight intensity={1.1} />
+            <ambientLight intensity={0.78} />
             <directionalLight
-                position={[4, 6, 4]}
-                intensity={2.2}
+                position={[3.5, 5, 4.5]}
+                intensity={2.45}
                 castShadow
                 shadow-mapSize={[2048, 2048]}
             />
-            <pointLight position={[-3, 3, 4]} intensity={1.4} color="#78bff0" />
-            <pointLight position={[3, 1, 2]} intensity={1.1} color="#b84cc2" />
+            <pointLight position={[-3, 2.8, 4]} intensity={0.65} color="#d9efff" />
+            <pointLight position={[3, 2.2, 2.5]} intensity={0.58} color="#ffd6ef" />
 
-            <Float speed={1.05} rotationIntensity={0.025} floatIntensity={0.04}>
-                <group rotation={[0.02, -0.08, 0]} position={[0, -0.1, 0]} scale={[0.4, 0.6, 0.58]}>
-                    <YogurtSwirl flavour={flavour} />
-                    <PourStream flavour={flavour} />
-                    <Toppings selectedToppings={selectedToppings} />
-                </group>
-            </Float>
+            <group position={[0, -0.02, 0]} rotation={[0.02, -0.02, 0]} scale={1}>
+                <Cup />
+                <YogurtMix flavours={flavours} />
+                <Toppings selectedToppings={selectedToppings} />
+            </group>
 
-            <ContactShadows
-                position={[0, -2.15, 0]}
-                opacity={0.35}
-                scale={6}
-                blur={2.6}
-                far={4}
-            />
-
+            <ContactShadows position={[-0.005, -1.3, 0]} opacity={0.12} scale={2} blur={1.45} far={2.5} />
             <Environment preset="studio" />
 
             <OrbitControls
                 enableZoom={false}
                 enablePan={false}
-                minPolarAngle={Math.PI / 2.5}
+                enableRotate={false}
+                minPolarAngle={Math.PI / 2.55}
                 maxPolarAngle={Math.PI / 2.05}
             />
         </>
     );
 }
 
-export default function FroyoScene({ flavour, selectedToppings }) {
+export default function FroyoScene({ flavours, selectedToppings }) {
     return (
         <Canvas
+            className="relative z-10"
             shadows
             camera={{
-                position: [0, 1.25, 5.2],
-                fov: 38,
+                position: [0, 0.16, 5.8],
+                fov: 32,
             }}
             gl={{
                 antialias: true,
                 alpha: true,
             }}
         >
-            <SceneContent
-                flavour={flavour}
-                selectedToppings={selectedToppings}
-            />
+            <SceneContent flavours={flavours} selectedToppings={selectedToppings} />
         </Canvas>
     );
 }

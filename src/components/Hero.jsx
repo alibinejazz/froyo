@@ -3,7 +3,7 @@ import logo from "../assets/logo.png";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center px-5 md:px-10 lg:px-20 pt-32">
+    <section className="relative min-h-screen flex items-center px-5 md:px-10 lg:px-20 pt-48 md:pt-44 lg:pt-32">
       <div className="absolute top-24 right-8 w-80 h-80 bg-brand-blue rounded-full blur-3xl opacity-45" />
       <div className="absolute bottom-16 left-8 w-80 h-80 bg-brand-magenta rounded-full blur-3xl opacity-25" />
       <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-brand-purple rounded-full blur-3xl opacity-15" />
