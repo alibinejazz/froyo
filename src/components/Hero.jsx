@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import logo from "../assets/logo.png";
+import logo from "../assets/cylogo.png";
 
 export default function Hero() {
   return (
@@ -15,7 +15,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             className="text-sm font-black uppercase tracking-[0.35em] text-brand-magenta"
           >
-            Yogurtbar • Fresh Flavours
+            Creamy Yogurt
           </motion.p>
 
           <motion.h1
@@ -24,9 +24,9 @@ export default function Hero() {
             transition={{ delay: 0.1 }}
             className="mt-5 text-6xl md:text-8xl font-black tracking-[-0.08em] leading-none text-brand-purple"
           >
-            Swirl into
+            Best Frozen Yogurt
             <span className="block text-brand-blue drop-shadow-sm">
-              happiness.
+              in Town.
             </span>
           </motion.h1>
 
@@ -36,8 +36,8 @@ export default function Hero() {
             transition={{ delay: 0.2 }}
             className="mt-6 text-lg md:text-xl text-brand-muted max-w-xl"
           >
-            A bold, colourful frozen yogurt experience with classic flavours, seasonal
-            specials, sugar-free options, matcha drinks, iced teas, and coolers.
+            Creamy Yogurt brings your favorite frozen yogurt swirls, handcrafted
+            drinks, and chill vibes in every cup.
           </motion.p>
 
           <motion.div
@@ -72,7 +72,7 @@ export default function Hero() {
             <div className="rounded-[2.5rem] bg-gradient-to-br from-brand-ice via-white to-brand-lavender min-h-[430px] flex flex-col items-center justify-center text-center p-8">
               <img
                 src={logo}
-                alt="Yogurtbar"
+                alt="Creamy Yogurt"
                 className="w-64 md:w-80 object-contain drop-shadow-xl"
               />
 
@@ -85,7 +85,7 @@ export default function Hero() {
               </p>
 
               <div className="mt-8 grid grid-cols-3 gap-3 w-full">
-                {["🍓", "🥝", "🍫", "🥭", "🫐", "🍍"].map((item) => (
+                {["🍓", "🥝", "🍫", "🥭", "🫐", "🥜"].map((item) => (
                   <div
                     key={item}
                     className="bg-white rounded-3xl py-5 text-4xl shadow-md border border-brand-blue/20"

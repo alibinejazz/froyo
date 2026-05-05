@@ -7,7 +7,7 @@ import {
     Menu as MenuIcon,
     Phone,
 } from "lucide-react";
-import logo from "../assets/logo.png";
+import logo from "../assets/cylogo.png";
 
 const navItems = [
     { href: "#", label: "Home", icon: Home },
@@ -26,7 +26,7 @@ export default function Navbar() {
                     <a href="#" className="flex shrink-0 items-center">
                         <img
                             src={logo}
-                            alt="Yogurtbar"
+                            alt="Creamy Yogurt"
                             className="h-14 w-auto object-contain md:h-16 drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)] contrast-125 saturate-110"
                         />
                     </a>

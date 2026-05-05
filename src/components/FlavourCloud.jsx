@@ -1,14 +1,12 @@
 const flavours = [
-  "Bubble Gum",
   "Vanilla",
   "Chocolate",
   "Mango",
-  "Blueberry",
-  "Pistachio Kunafa",
+  "Pista",
+  "Qulfa",
+  "Tutti Frutti",
   "Pina Colada",
-  "Lychee",
-  "Raspberry",
-  "Strawberry",
+  "Seasonal Flavors",
 ];
 
 export default function FlavourCloud() {

@@ -5,19 +5,14 @@ import FroyoScene from "./FroyoScene";
 
 const flavours = [
   {
-    id: "bubble-gum",
-    name: "Bubble Gum",
-    color: "#f58ec4",
+    id: "vanilla",
+    name: "Vanilla",
+    color: "#d4c37e",
   },
   {
-    id: "blueberry",
-    name: "Blueberry",
-    color: "#9091dd",
-  },
-  {
-    id: "strawberry",
-    name: "Strawberry",
-    color: "#f56ba6",
+    id: "chocolate",
+    name: "Chocolate",
+    color: "#9b6245",
   },
   {
     id: "mango",
@@ -25,18 +20,23 @@ const flavours = [
     color: "#ffc44d",
   },
   {
-    id: "chocolate",
-    name: "Chocolate",
-    color: "#9b6245",
+    id: "pista",
+    name: "Pista",
+    color: "#9adf4f",
+  },
+  {
+    id: "pina-colada",
+    name: "Pina Colada",
+    color: "#e7d34d",
   },
 ];
 
 const toppings = [
-  { id: "pomegranate", name: "Pomegranate" },
-  { id: "blueberries", name: "Blueberries" },
-  { id: "strawberry", name: "Strawberry" },
-  { id: "kiwi", name: "Kiwi" },
-  { id: "sprinkles", name: "Sprinkles" },
+  { id: "fresh-fruits", name: "Fresh Fruits" },
+  { id: "choco-chips", name: "Chocolate Chips" },
+  { id: "oreo-crumbs", name: "Oreo Crumbs" },
+  { id: "nuts", name: "Nuts" },
+  { id: "jellies", name: "Jellies" },
 ];
 
 export default function FroyoBuilder3D() {
@@ -51,11 +51,11 @@ export default function FroyoBuilder3D() {
       : [...selectedFlavours, flavour];
 
     setSelectedFlavours(nextFlavours);
-    setToppingWarning("");
 
     if (nextFlavours.length === 0) {
       setSelectedToppings([]);
     }
+    setToppingWarning("");
   };
 
   const toggleTopping = (topping) => {
@@ -151,10 +151,10 @@ export default function FroyoBuilder3D() {
                       onClick={() => toggleTopping(topping)}
                       aria-disabled={needsYogurt}
                       className={`rounded-2xl border px-4 py-4 text-left transition ${active
-                          ? "border-brand-magenta bg-brand-lavender"
-                          : needsYogurt
-                            ? "border-brand-blue/10 bg-brand-ice/70 opacity-70 hover:border-brand-magenta/30 hover:bg-brand-lavender/70"
-                            : "border-brand-blue/20 bg-brand-ice hover:bg-brand-lavender"
+                        ? "border-brand-magenta bg-brand-lavender"
+                        : needsYogurt
+                          ? "border-brand-blue/10 bg-brand-ice/70 opacity-70 hover:border-brand-magenta/30 hover:bg-brand-lavender/70"
+                          : "border-brand-blue/20 bg-brand-ice hover:bg-brand-lavender"
                         }`}
                     >
                       <span className="text-sm font-black text-brand-purple">
@@ -177,7 +177,6 @@ export default function FroyoBuilder3D() {
           <div className="relative min-h-[520px] self-stretch overflow-hidden rounded-[3rem] border border-brand-blue/20 bg-white shadow-hero lg:min-h-0">
             <div className="absolute left-10 top-10 z-0 h-72 w-72 rounded-full bg-brand-blue/25 blur-3xl" />
             <div className="absolute bottom-10 right-10 z-0 h-72 w-72 rounded-full bg-brand-magenta/20 blur-3xl" />
-
             <AnimatePresence>
               {toppingWarning && (
                 <motion.div
@@ -200,7 +199,6 @@ export default function FroyoBuilder3D() {
                   <div className="relative overflow-hidden rounded-[1.75rem] border border-brand-magenta/25 bg-white/95 p-4 shadow-hero backdrop-blur-xl mt-10">
                     <div className="absolute -right-8 -top-10 h-24 w-24 rounded-full bg-brand-blue/25 blur-2xl" />
                     <div className="absolute -bottom-10 left-8 h-24 w-24 rounded-full bg-brand-magenta/20 blur-2xl" />
-
                     <div className="relative flex items-center gap-4">
                       <motion.div
                         animate={{ rotate: [-5, 5, -5], y: [0, -2, 0] }}
@@ -225,10 +223,7 @@ export default function FroyoBuilder3D() {
               )}
             </AnimatePresence>
 
-            <FroyoScene
-              flavours={selectedFlavours}
-              selectedToppings={selectedToppings}
-            />
+            <FroyoScene flavours={selectedFlavours} selectedToppings={selectedToppings} />
           </div>
         </div>
       </div>

@@ -32,7 +32,7 @@ export default function App() {
 
           <p className="mt-4 max-w-2xl text-lg text-brand-muted">
             Yogurt flavours, coffees, matcha, mojitos, shakes, and add-ons from
-            the latest Yogurtbar menu.
+            the latest Creamy Yogurt menu.
           </p>
 
           <div className="grid lg:grid-cols-2 gap-8 mt-12">

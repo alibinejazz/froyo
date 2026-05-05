@@ -1,21 +1,16 @@
 import { Camera, Clock, Globe, MapPin, Phone } from "lucide-react";
-import logo from "../assets/logo.png";
+import logo from "../assets/cylogo.png";
 
 const locations = [
   {
-    name: "Mohammad Ali Society",
+    name: "DHA Phase 6 Branch",
     address:
-      "Yogurtbar, 30/f Main Commercial Rd, Mohammad Ali Society area MACHS, Karachi, 54670, Pakistan",
+      "Creamy Yogurt, Tower 2, Shop no: 1, 23-D Ln 4, opposite Ibex, Shahbaz Commercial Area Phase 6 Defence Housing Authority, Karachi, 75500, Pakistan",
   },
   {
-    name: "DHA Phase 8",
+    name: "Sharfabad Branch",
     address:
-      "Yogurtbar, Plot no, 15-C Zulfiqar Ave, D.H.A. Phase 8 Zulfiqar & Al Murtaza Commercial Area Phase 8 Defence Housing Authority, Karachi, 75500, Pakistan",
-  },
-  {
-    name: "North Nazimabad",
-    address:
-      "Yogurt Bar, W2PR+PJ5, Block E North Nazimabad Town, Karachi",
+      "Creamy Yogurt (Sharfabad Branch), Plot No. 15/71 Shop No. 3, Zulekha Classic, Bihar Muslim Society Sharfabad, Karachi, Pakistan",
   },
 ];
 
@@ -32,18 +27,17 @@ export default function Footer() {
               <div className="w-fit shrink-0 rounded-[1.4rem] bg-white p-3 shadow-lg">
                 <img
                   src={logo}
-                  alt="Yogurtbar"
+                  alt="Creamy Yogurt"
                   className="h-24 w-24 object-contain"
                 />
               </div>
 
               <div>
                 <p className="text-xl font-black leading-tight">
-                  Yogurtbar
+                  Creamy Yogurt
                 </p>
                 <p className="mt-2 max-w-sm font-semibold leading-relaxed text-white/72">
-                  Frozen yogurt, fresh flavours, and feel-good indulgence across
-                  Karachi.
+                  Best Frozen Yogurt in Town.
                 </p>
               </div>
             </div>
@@ -55,9 +49,9 @@ export default function Footer() {
                   Visit Us
                 </div>
                 <p className="font-bold leading-relaxed text-white/88">
-                  3 locations in Karachi
+                  2 locations in Karachi
                   <br />
-                  Mohammad Ali, DHA Phase 8, and North Nazimabad
+                  DHA Phase 6 and Sharfabad
                 </p>
               </div>
 
@@ -82,7 +76,7 @@ export default function Footer() {
                 0307-3186135
               </a>
               <a
-                href="https://instagram.com/yogurtbar"
+                href="https://www.instagram.com/creamyyogurtofficial/"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-white transition hover:text-brand-blue"
@@ -96,20 +90,18 @@ export default function Footer() {
             <div>
               <p className="font-black text-brand-blue">Find Us</p>
               <p className="mt-1 text-sm font-semibold text-white/65">
-                Three Yogurtbar locations on Google Maps
+                Two Creamy Yogurt locations on Google Maps
               </p>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              {locations.map((location, index) => {
+              {locations.map((location) => {
                 const mapQuery = encodeURIComponent(location.address);
 
                 return (
                   <div
                     key={location.name}
-                    className={`overflow-hidden rounded-[1.25rem] bg-white/5 ring-1 ring-white/15 ${
-                      index === 2 ? "md:col-span-2" : ""
-                    }`}
+                    className="overflow-hidden rounded-[1.25rem] bg-white/5 ring-1 ring-white/15"
                   >
                     <div className="flex items-center justify-between gap-3 px-4 py-3">
                       <p className="text-sm font-black text-brand-blue">

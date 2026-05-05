@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 
-import scene1 from "../assets/scene1.png";
-import scene2 from "../assets/scene2.png";
-import scene3 from "../assets/scene3.png";
-import scene4 from "../assets/scene4.png";
+import scene1 from "../assets/scene1.jpg";
+import scene2 from "../assets/scene2.jpg";
+import scene3 from "../assets/scene3.jpg";
+import scene4 from "../assets/scene4.jpg";
 
 const outletImages = [
   {
@@ -13,7 +13,7 @@ const outletImages = [
   },
   {
     image: scene2,
-    title: "Step Into Yogurtbar",
+    title: "Step Into Creamy Yogurt",
     subtitle: "Where colour, cravings, and cool vibes come together.",
   },
   {
