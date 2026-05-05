@@ -76,15 +76,6 @@ export default function Footer() {
                 <Camera size={16} strokeWidth={2.6} />
                 Instagram
               </a>
-              <a
-                href="https://fomofroyo.com"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-white transition hover:text-brand-blue"
-              >
-                <Globe size={16} strokeWidth={2.6} />
-                Website
-              </a>
             </div>
           </div>
           <div>

@@ -1,47 +1,55 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import {
-    ContactShadows,
-    Environment,
-    OrbitControls,
-    useTexture,
-} from "@react-three/drei";
+import { Environment, OrbitControls, useTexture } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import logo from "../assets/logo.png";
 
-const fallbackPosition = [0.16, -0.3, -0.22];
-const flavourPositions = [
-    [0, -0.45, -0.2],
-    [-0.12, -0.47, -0.2],
-    [0.12, -0.47, -0.2],
-    [-0.08, -0.28, -0.22],
-    [0.16, -0.3, -0.22],
-];
-
-const toppingPositions = [
-    [-0.08, -0.3, 0.14],
-    [0.08, -0.28, 0.13],
-    [0.02, -0.18, 0.13],
-    [-0.12, -0.23, 0.16],
-    [0.12, -0.34, 0.16],
-];
+const fallbackPosition = [0, -0.46, -0.2];
+const flavourLayoutsByCount = {
+    1: [[0, -0.45, -0.2]],
+    2: [
+        [-0.16, -0.47, -0.2],
+        [0.16, -0.47, -0.2],
+    ],
+    3: [
+        [-0.26, -0.47, -0.2],
+        [0, -0.45, -0.18],
+        [0.26, -0.47, -0.2],
+    ],
+    4: [
+        [-0.31, -0.48, -0.22],
+        [-0.1, -0.45, -0.18],
+        [0.1, -0.45, -0.18],
+        [0.31, -0.48, -0.22],
+    ],
+    5: [
+        [-0.34, -0.49, -0.22],
+        [-0.17, -0.46, -0.19],
+        [0, -0.44, -0.17],
+        [0.17, -0.46, -0.19],
+        [0.34, -0.49, -0.22],
+    ],
+};
 
 const sprinklePieces = [
-    [-0.16, 0.01, 0.15, 0.2],
-    [-0.09, 0.07, 0.12, -0.45],
-    [0.01, 0, 0.17, 0.82],
-    [0.08, 0.08, 0.11, -0.1],
-    [0.15, -0.01, 0.14, 0.55],
-    [-0.05, 0.15, 0.08, -0.85],
-    [0.11, 0.17, 0.07, 0.34],
-    [-0.13, 0.18, 0.08, 0.72],
-    [0, 0.22, 0.05, -0.3],
-    [-0.07, 0.26, 0.03, 0.5],
-    [0.07, 0.27, 0.03, -0.62],
-    [0.02, 0.32, 0.01, 0.14],
-    [-0.18, 0.11, 0.09, -0.22],
-    [0.18, 0.12, 0.09, 0.9],
-    [-0.02, 0.08, 0.18, -0.7],
+  [-0.23, 0.04, 0.13, 0.35],
+  [-0.15, 0.08, 0.20, -0.55],
+  [-0.05, 0.06, 0.24, 0.95],
+  [0.06, 0.10, 0.18, -0.18],
+  [0.17, 0.05, 0.22, 0.68],
+
+  [-0.20, 0.14, 0.08, -0.92],
+  [-0.10, 0.17, 0.15, 0.42],
+  [0.02, 0.15, 0.10, -0.34],
+  [0.13, 0.18, 0.16, 0.78],
+  [0.22, 0.13, 0.08, -0.66],
+
+  [-0.14, 0.23, 0.05, 0.58],
+  [-0.04, 0.26, 0.12, -0.82],
+  [0.08, 0.24, 0.06, 0.22],
+  [0.18, 0.21, 0.13, -0.48],
+
+  [-0.01, 0.31, 0.04, 0.9],
 ];
 
 const blueberryPieces = [
@@ -102,26 +110,103 @@ const kiwiPieces = [
         scale: 0.66,
     },
 ];
+function CupFloorShadow() {
+  return (
+    <mesh
+      position={[0, -1.48, 0.02]}
+      rotation={[-Math.PI / 2, 0, 0]}
+      scale={[0.9, 0.38, 1]}
+      blur={1.45}
+    >
+      <circleGeometry args={[1, 96]} />
+      <meshBasicMaterial
+        color="#000000"
+        transparent
+        opacity={0.1}
+        depthWrite={false}
+      />
+    </mesh>
+  );
+}
 
 function Cup() {
     const logoTexture = useTexture(logo);
+    const lowerBandShape = useMemo(() => {
+        const shape = new THREE.Shape();
+        shape.moveTo(-0.778, -0.54);
+        shape.quadraticCurveTo(-0.4, -0.72, 0.18, -0.66);
+        shape.quadraticCurveTo(1.02, -0.62, 0.72, -0.34);
+        shape.lineTo(0.72, -0.72);
+        shape.quadraticCurveTo(0.1, -0.89, -0.7, -0.76);
+        shape.closePath();
+        return shape;
+    }, []);
 
     return (
-        <group position={[0, -0.76, 0]}>
-            <mesh castShadow receiveShadow>
-                <cylinderGeometry args={[0.62, 0.4, 1.02, 128, 1, true]} />
+        <group position={[0, -0.8, 0]}>
+            <mesh >
+                <cylinderGeometry args={[0.79, 0.53, 1.1, 160, 1, true]} />
                 <meshPhysicalMaterial
                     color="#fffef9"
                     clearcoat={0.35}
                     clearcoatRoughness={0.18}
                     metalness={0}
                     roughness={0.46}
-                    side={THREE.DoubleSide}
+                    side={THREE.FrontSide}
                 />
             </mesh>
 
-            <mesh position={[0, 0.12, 0.63]} rotation={[-0.08, 0, 0]}>
-                <planeGeometry args={[0.48, 0.5]} />
+            {/* <mesh position={[0, -0.55, 0]} >
+                <circleGeometry args={[0.53, 160]} />
+                <meshPhysicalMaterial
+                    color="#fbfbfa"
+                    clearcoat={0.2}
+                    clearcoatRoughness={0.3}
+                    roughness={0.5}
+                />
+            </mesh> */}
+
+            <mesh position={[0, 0.56, 0]} rotation={[Math.PI / 2, 0, 0]} >
+                <torusGeometry args={[0.79, 0.045, 20, 160]} />
+                <meshPhysicalMaterial
+                    color="#fffdf8"
+                    clearcoat={0.65}
+                    clearcoatRoughness={0.16}
+                    roughness={0.32}
+                />
+            </mesh>
+
+            {/* <mesh position={[0, 0.545, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[0.58, 0.75, 160]} />
+                <meshBasicMaterial color="#f7f3ec" transparent opacity={0.72} side={THREE.DoubleSide} />
+            </mesh> */}
+
+            <group position={[0, -0.035, 0.705]} rotation={[-0.06, 0, 0]} >
+                <mesh position={[0.01, 0.54, 0]} scale={[0.89, 1.2, 1]}>
+                    <cylinderGeometry args={[0.76, 0.72, 0.1, 160, 1, true]} />
+                    <meshPhysicalMaterial
+                        color="#67bff0"
+                        clearcoat={0.5}
+                        clearcoatRoughness={0.2}
+                        roughness={0.34}
+                        side={THREE.FrontSide}
+                    />
+                </mesh>
+
+                <mesh position={[0.010, 0.36, 0.004]} scale={[0.636, 1, 1]}>
+                    <shapeGeometry args={[lowerBandShape, 48]} />
+                    <meshPhysicalMaterial
+                        color="#67bff0"
+                        clearcoat={0.46}
+                        clearcoatRoughness={0.24}
+                        roughness={0.36}
+                        side={THREE.DoubleSide}
+                    />
+                </mesh>
+            </group>
+
+            <mesh position={[0, 0.07, 0.765]} rotation={[-0.06, 0, 0]}>
+                <planeGeometry args={[0.54, 0.56]} />
                 <meshBasicMaterial
                     map={logoTexture}
                     transparent
@@ -133,36 +218,64 @@ function Cup() {
     );
 }
 
-function YogurtScoop({ flavour, position, delay = 0 }) {
+function YogurtScoop({ flavour, position, animateIn = true }) {
     const group = useRef();
     const scale = useRef(0.16);
+    const initialized = useRef(false);
+    const isDropping = useRef(false);
 
     useEffect(() => {
         if (!group.current) return;
-        group.current.position.set(position[0], 2.72 + delay * 0.55, position[2]);
-        group.current.scale.setScalar(0.16);
-        scale.current = 0.16;
-    }, [delay, flavour.id, position]);
+
+        if (!initialized.current) {
+            if (animateIn) {
+                group.current.position.set(position[0], 2.68, position[2]);
+                group.current.scale.setScalar(0.16);
+                scale.current = 0.16;
+                isDropping.current = true;
+            } else {
+                group.current.position.set(position[0], position[1], position[2]);
+                group.current.scale.setScalar(1);
+                scale.current = 1;
+            }
+            initialized.current = true;
+        }
+    }, [animateIn, position]);
 
     useFrame((state, delta) => {
         if (!group.current) return;
 
-        const t = state.clock.elapsedTime - delay;
-        const started = t > 0;
-        const targetY = started ? position[1] : 2.72 + delay * 0.55;
+        const targetY = position[1];
 
+        group.current.position.x = THREE.MathUtils.damp(
+            group.current.position.x,
+            position[0],
+            8.8,
+            delta
+        );
         group.current.position.y = THREE.MathUtils.damp(
             group.current.position.y,
             targetY,
-            6.2,
+            isDropping.current ? 10.5 : 8.8,
+            delta
+        );
+        group.current.position.z = THREE.MathUtils.damp(
+            group.current.position.z,
+            position[2],
+            8.8,
             delta
         );
 
-        scale.current = THREE.MathUtils.damp(scale.current, started ? 1 : 0.16, 5.6, delta);
+        scale.current = THREE.MathUtils.damp(scale.current, 1, isDropping.current ? 9.6 : 8.2, delta);
         group.current.scale.setScalar(scale.current);
 
-        if (t > 0 && t < 1.4) {
+        if (isDropping.current) {
             group.current.rotation.y += delta * 0.2;
+            const reachedY = Math.abs(group.current.position.y - targetY) < 0.015;
+            const reachedScale = Math.abs(scale.current - 1) < 0.03;
+            if (reachedY && reachedScale) {
+                isDropping.current = false;
+            }
         }
     });
 
@@ -181,23 +294,23 @@ function YogurtScoop({ flavour, position, delay = 0 }) {
 
     return (
         <group ref={group} position={[position[0], 2.72, position[2]]} scale={0.16}>
-            <mesh position={[0, 0.13, 0]} scale={[0.36, 0.13, 0.32]} castShadow material={material}>
+            <mesh position={[0, 0.13, 0]} scale={[0.5, 0.18, 0.44]} material={material}>
                 <sphereGeometry args={[0.92, 96, 48]} />
             </mesh>
 
-            <mesh position={[0.03, 0.27, 0]} scale={[0.34, 0.17, 0.3]} castShadow material={material}>
+            <mesh position={[0.03, 0.33, 0]} scale={[0.45, 0.22, 0.39]} material={material}>
                 <sphereGeometry args={[0.7, 96, 48]} />
             </mesh>
 
-            <mesh position={[-0.02, 0.41, 0]} scale={[0.3, 0.19, 0.27]} castShadow material={material}>
+            <mesh position={[-0.02, 0.53, 0]} scale={[0.39, 0.25, 0.34]} material={material}>
                 <sphereGeometry args={[0.5, 96, 48]} />
             </mesh>
 
-            <mesh position={[0.02, 0.53, 0]} scale={[0.2, 0.14, 0.19]} castShadow material={material}>
+            <mesh position={[0.02, 0.72, 0]} scale={[0.28, 0.2, 0.25]} material={material}>
                 <sphereGeometry args={[0.48, 64, 32]} />
             </mesh>
 
-            <mesh position={[0.03, 0.66, 0]} rotation={[0, 0, -0.18]} scale={[0.23, 0.34, 0.23]} castShadow material={material}>
+            <mesh position={[0.03, 0.91, 0]} rotation={[0, 0, -0.18]} scale={[0.32, 0.48, 0.31]} material={material}>
                 <coneGeometry args={[0.16, 0.34, 64]} />
             </mesh>
 
@@ -206,6 +319,20 @@ function YogurtScoop({ flavour, position, delay = 0 }) {
 }
 
 function YogurtMix({ flavours }) {
+    const seenFlavoursRef = useRef(new Set());
+    const flavourPositions =
+        flavourLayoutsByCount[flavours.length] || flavourLayoutsByCount[5];
+    const newFlavourIds = useMemo(
+        () => new Set(flavours.filter((flavour) => !seenFlavoursRef.current.has(flavour.id)).map((flavour) => flavour.id)),
+        [flavours]
+    );
+
+    useEffect(() => {
+        flavours.forEach((flavour) => {
+            seenFlavoursRef.current.add(flavour.id);
+        });
+    }, [flavours]);
+
     return (
         <>
             {flavours.map((flavour, index) => {
@@ -214,7 +341,11 @@ function YogurtMix({ flavours }) {
 
                 return (
                     <group key={flavour.id}>
-                        <YogurtScoop flavour={flavour} position={position} delay={delay} />
+                        <YogurtScoop
+                            flavour={flavour}
+                            position={position}
+                            animateIn={newFlavourIds.has(flavour.id)}
+                        />
                     </group>
                 );
             })}
@@ -222,22 +353,36 @@ function YogurtMix({ flavours }) {
     );
 }
 
-function ToppingMesh({ type, position, delay = 0 }) {
+function ToppingMesh({ type, position, animateIn = true }) {
     const ref = useRef();
+    const initialized = useRef(false);
+    const isDropping = useRef(false);
+
     useEffect(() => {
         if (!ref.current) return;
-        ref.current.position.set(position[0], 3.15, position[2]);
-    }, [delay, position, type]);
+        if (!initialized.current) {
+            ref.current.position.set(position[0], animateIn ? 2.95 : position[1], position[2]);
+            if (animateIn) {
+                isDropping.current = true;
+            }
+            initialized.current = true;
+        }
+    }, [animateIn, position]);
 
-    useFrame((state, delta) => {
+    useFrame((_, delta) => {
         if (!ref.current) return;
 
-        const targetY = state.clock.elapsedTime > 1.15 + delay / 1000 ? position[1] : 3.15;
-        ref.current.position.y = THREE.MathUtils.damp(ref.current.position.y, targetY, 5, delta);
+        const targetY = position[1];
+        ref.current.position.x = THREE.MathUtils.damp(ref.current.position.x, position[0], 10.5, delta);
+        ref.current.position.y = THREE.MathUtils.damp(ref.current.position.y, targetY, isDropping.current ? 12 : 10.5, delta);
+        ref.current.position.z = THREE.MathUtils.damp(ref.current.position.z, position[2], 10.5, delta);
 
-        if (state.clock.elapsedTime < 1.45 + delay / 1000) {
-            ref.current.rotation.x += delta * 1.2;
-            ref.current.rotation.y += delta * 0.9;
+        if (isDropping.current) {
+            ref.current.rotation.x += delta * 1.8;
+            ref.current.rotation.y += delta * 1.35;
+            if (Math.abs(ref.current.position.y - targetY) < 0.015) {
+                isDropping.current = false;
+            }
         }
     });
 
@@ -413,15 +558,41 @@ function ToppingMesh({ type, position, delay = 0 }) {
     );
 }
 
-function Toppings({ selectedToppings }) {
+function Toppings({ selectedToppings, flavourCount }) {
+    const seenToppingsRef = useRef(new Set());
+    const newToppingIds = useMemo(
+        () => new Set(selectedToppings.filter((item) => !seenToppingsRef.current.has(item.id)).map((item) => item.id)),
+        [selectedToppings]
+    );
+
+    useEffect(() => {
+        selectedToppings.forEach((item) => {
+            seenToppingsRef.current.add(item.id);
+        });
+    }, [selectedToppings]);
+
+    const getToppingPosition = (index, totalToppings, flavourCount) => {
+        const compact = flavourCount <= 1;
+        const spread = compact ? 0.06 : flavourCount <= 2 ? 0.12 : 0.3;
+        const angleStep = (Math.PI * 2) / Math.max(1, totalToppings);
+        const angle = index * angleStep - Math.PI / 2;
+        const radius = spread * (0.82 + (index % 2) * 0.18);
+
+        return [
+            Math.cos(angle) * radius,
+            compact ? -0.21 : -0.21 + (index % 3) * 0.01,
+            0.16 + Math.sin(angle) * spread * 0.4,
+        ];
+    };
+
     return (
         <>
             {selectedToppings.map((item, index) => (
                 <ToppingMesh
                     key={item.id}
                     type={item.id}
-                    position={toppingPositions[index] || [0, 0.2, 0.55]}
-                    delay={index * 120}
+                    position={getToppingPosition(index, selectedToppings.length, flavourCount)}
+                    animateIn={newToppingIds.has(item.id)}
                 />
             ))}
         </>
@@ -437,19 +608,17 @@ function SceneContent({ flavours, selectedToppings }) {
             <directionalLight
                 position={[3.5, 5, 4.5]}
                 intensity={2.45}
-                castShadow
-                shadow-mapSize={[2048, 2048]}
             />
             <pointLight position={[-3, 2.8, 4]} intensity={0.65} color="#d9efff" />
             <pointLight position={[3, 2.2, 2.5]} intensity={0.58} color="#ffd6ef" />
 
+<CupFloorShadow/>
             <group position={[0, -0.02, 0]} rotation={[0.02, -0.02, 0]} scale={1}>
                 <Cup />
                 <YogurtMix flavours={flavours} />
-                <Toppings selectedToppings={selectedToppings} />
+                <Toppings selectedToppings={selectedToppings} flavourCount={flavours.length} />
             </group>
 
-            <ContactShadows position={[-0.005, -1.3, 0]} opacity={0.12} scale={2} blur={1.45} far={2.5} />
             <Environment preset="studio" />
 
             <OrbitControls
@@ -467,7 +636,7 @@ export default function FroyoScene({ flavours, selectedToppings }) {
     return (
         <Canvas
             className="relative z-10"
-            shadows
+            
             camera={{
                 position: [0, 0.16, 5.8],
                 fov: 32,
