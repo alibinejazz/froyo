@@ -193,7 +193,7 @@ function Cup() {
         return (
         <group position={[0, -0.72, 0]} rotation={[0, Math.PI, 0]}>
             <mesh castShadow receiveShadow>
-                <cylinderGeometry args={[0.7, 0.47, 0.95, 160, 1, true]} />
+                <cylinderGeometry args={[0.66, 0.44, 0.97, 160, 1, true]} />
                 <meshPhysicalMaterial
                     color="#fffdf8"
                     map={cupTexture}
@@ -205,8 +205,8 @@ function Cup() {
                 />
             </mesh>
 
-            <mesh position={[0, 0.46, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
-                <torusGeometry args={[0.69, 0.052, 24, 160]} />
+            <mesh position={[0, 0.47, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
+                <torusGeometry args={[0.65, 0.05, 24, 160]} />
                 <meshPhysicalMaterial
                     color="#ffffff"
                     clearcoat={0.45}
@@ -215,8 +215,8 @@ function Cup() {
                 />
             </mesh>
 
-            <mesh position={[0, 0.435, 0]} receiveShadow>
-                <cylinderGeometry args={[0.6, 0.58, 0.024, 160]} />
+            <mesh position={[0, 0.445, 0]} receiveShadow>
+                <cylinderGeometry args={[0.56, 0.54, 0.024, 160]} />
                 <meshPhysicalMaterial
                     color="#ffffff"
                     clearcoat={0.25}
@@ -225,18 +225,18 @@ function Cup() {
                 />
             </mesh>
 
-            <mesh position={[0, 0.422, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[0.4, 0.58, 160]} />
+            <mesh position={[0, 0.432, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[0.37, 0.54, 160]} />
                 <meshBasicMaterial color="#e9e9e5" transparent opacity={0.28} side={THREE.DoubleSide} />
             </mesh>
 
-            <mesh position={[0, -0.48, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
-                <torusGeometry args={[0.42, 0.017, 14, 96]} />
+            <mesh position={[0, -0.5, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
+                <torusGeometry args={[0.39, 0.016, 14, 96]} />
                 <meshPhysicalMaterial color="#f8f5ef" roughness={0.36} clearcoat={0.18} />
             </mesh>
 
-            <mesh position={[0, -0.025, -0.672]} rotation={[0.02, Math.PI, 0]} renderOrder={3}>
-                <planeGeometry args={[0.94, 0.54]} />
+            <mesh position={[0, -0.02, -0.605]} rotation={[0.02, Math.PI, 0]} renderOrder={3}>
+                <planeGeometry args={[0.84, 0.5]} />
                 <meshBasicMaterial
                     map={logoTexture}
                     transparent
