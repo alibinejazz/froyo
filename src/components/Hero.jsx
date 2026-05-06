@@ -87,7 +87,7 @@ export default function Hero() {
               </p>
 
               <div className="mt-8 grid grid-cols-3 gap-3 w-full">
-                {["🍓", "🥝", "🍫", "🥭", "🫐", "🍍"].map((item) => (
+                {["☕", "🍓", "🥜", "🍫", "🍪", "🍬"].map((item) => (
                   <div
                     key={item}
                     className="bg-white rounded-3xl py-5 text-4xl shadow-md border border-brand-blue/20"
