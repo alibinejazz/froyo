@@ -1,12 +1,12 @@
 const flavours = [
-  "Strawberry Pop",
-  "Mango Tango",
-  "Choco Loco",
-  "Berry Blue Rush",
-  "Kiwi Krush",
-  "Kunafa Krunch",
-  "Pina Colada",
-  "Lychee Lovin’",
+  "Cappuccino Caramel",
+  "Strawberry Sorbet",
+  "Pistachio",
+  "Mint Chocolate Chip",
+  "Huckleberry",
+  "Blueberry Cheesecake",
+  "Birthday Cake",
+  "Vegan Coffee Cookie",
 ];
 
 export default function FlavourCloud() {

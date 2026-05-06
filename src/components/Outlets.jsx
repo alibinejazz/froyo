@@ -9,22 +9,22 @@ const outletImages = [
   {
     image: scene1,
     title: "Flavours That Hit Different",
-    subtitle: "Mix, match, and swirl your favourites — every cup, your way.",
+    subtitle: "Mix, match, and scoop your favourites - every cup, your way.",
   },
   {
     image: scene2,
-    title: "Step Into FOMO",
+    title: "Step Into Louie's",
     subtitle: "Where colour, cravings, and cool vibes come together.",
   },
   {
     image: scene3,
-    title: "You Had Me at Froyo",
+    title: "You Had Me at Ice Cream",
     subtitle: "Chill, click, and enjoy the moment.",
   },
   {
     image: scene4,
     title: "Where the Magic Happens",
-    subtitle: "Fresh swirls, endless toppings, zero regrets.",
+    subtitle: "Fresh scoops, endless toppings, zero regrets.",
   },
 ];
 
@@ -51,7 +51,7 @@ export default function Outlets() {
           </h2>
 
           <p className="mt-4 text-lg text-brand-muted">
-            Not just froyo,  it’s colour, mood, and moments you actually
+            Not just ice cream, it is colour, mood, and moments you actually
             remember.
           </p>
         </motion.div>

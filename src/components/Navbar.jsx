@@ -26,7 +26,7 @@ export default function Navbar() {
                     <a href="#" className="flex shrink-0 items-center">
                         <img
                             src={logo}
-                            alt="Fomo Froyo"
+                            alt="Louie's Ice Cream Shop"
                             className="h-11 w-auto object-contain md:h-14"
                         />
                     </a>
@@ -56,7 +56,7 @@ export default function Navbar() {
                         className="flex shrink-0 items-center gap-2 rounded-full bg-brand-magenta px-4 py-2.5 font-black text-white shadow-lg transition hover:bg-brand-purple md:px-5"
                     >
                         <CupSoda size={18} strokeWidth={2.6} />
-                        <span className="hidden sm:inline">Build Cup</span>
+                        <span className="hidden sm:inline">Build Scoop</span>
                     </a>
                 </div>
 

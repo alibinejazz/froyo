@@ -1,34 +1,34 @@
-import { Sparkles, Smile, Leaf, CupSoda } from "lucide-react";
+import { Sparkles, Smile, IceCreamBowl, CupSoda } from "lucide-react";
 
 const items = [
   {
     icon: Sparkles,
-    title: "Fresh Flavours",
-    text: "Classic and seasonal options designed to keep the menu exciting.",
+    title: "Handcrafted Scoops",
+    text: "From single scoops to flights, every order is packed with flavor.",
   },
   {
     icon: Smile,
-    title: "Feel-Good Indulgence",
-    text: "Light, playful, colourful, and perfect for every sweet craving.",
+    title: "Sundae Favorites",
+    text: "Build your perfect sundae with drizzles, toppings, Reddi-Wip, and a cherry.",
   },
   {
-    icon: Leaf,
-    title: "Sugar-Free Options",
-    text: "Selected sugar-free flavours available for lighter choices.",
+    icon: IceCreamBowl,
+    title: "Loaded Toppings",
+    text: "From classic candy bites to premium nuts, your bowl is fully customizable.",
   },
   {
     icon: CupSoda,
-    title: "Drinks Too",
-    text: "Matcha, iced teas, coconut water, coolers, and hot chocolate.",
+    title: "Shakes & Malts",
+    text: "Creamy shakes, malts, and floats made with your favorite ice cream flavors.",
   },
 ];
 
-export default function WhyFroyo() {
+export default function WhyLouies() {
   return (
     <section id="why" className="px-5 md:px-10 lg:px-20 py-20 bg-white">
       <div className="max-w-7xl mx-auto">
         <p className="text-sm font-black text-brand-magenta uppercase tracking-[0.3em]">
-          Why Fomo Froyo
+          Why Louie's
         </p>
 
         <h2 className="mt-3 text-4xl md:text-6xl font-black tracking-tight text-brand-purple">

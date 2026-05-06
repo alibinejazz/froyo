@@ -1,45 +1,45 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { IceCreamBowl, Sparkles } from "lucide-react";
-import FroyoScene from "./FroyoScene";
+import IceCreamScene from "./IceCreamScene";
 
 const flavours = [
   {
-    id: "green-apple",
-    name: "Green Applelicious",
-    color: "#9adf4f",
+    id: "cappuccino-caramel",
+    name: "Cappuccino Caramel",
+    color: "#b8835a",
   },
   {
-    id: "blueberry",
-    name: "Berry Blue Rush",
-    color: "#7fc7f3",
+    id: "strawberry-sorbet",
+    name: "Strawberry Sorbet",
+    color: "#f07aa7",
   },
   {
-    id: "strawberry",
-    name: "Strawberry Pop",
-    color: "#f56ba6",
+    id: "salty-butter-caramel",
+    name: "Salty Butter Caramel",
+    color: "#d8a463",
   },
   {
-    id: "mango",
-    name: "Mango Tango",
-    color: "#ffc44d",
+    id: "pistachio",
+    name: "Pistachio",
+    color: "#9ecf8b",
   },
   {
-    id: "choco",
-    name: "Choco Loco",
-    color: "#9b6245",
+    id: "mint-chocolate-chip",
+    name: "Mint Chocolate Chip",
+    color: "#9fd7c6",
   },
 ];
 
 const toppings = [
-  { id: "pomegranate", name: "Pomegranate" },
-  { id: "blueberries", name: "Blueberries" },
-  { id: "strawberry", name: "Strawberry" },
-  { id: "kiwi", name: "Kiwi" },
+  { id: "brownie-bits", name: "Brownie Bits" },
+  { id: "oreo-bits", name: "Oreo Bits" },
+  { id: "mini-mms", name: "Mini M&Ms" },
+  { id: "gummy-bears", name: "Gummy Bears" },
   { id: "sprinkles", name: "Sprinkles" },
 ];
 
-export default function FroyoBuilder3D() {
+export default function IceCreamBuilder3D() {
   const [selectedFlavours, setSelectedFlavours] = useState([]);
   const [selectedToppings, setSelectedToppings] = useState([]);
   const [toppingWarning, setToppingWarning] = useState("");
@@ -60,7 +60,7 @@ export default function FroyoBuilder3D() {
 
   const toggleTopping = (topping) => {
     if (selectedFlavours.length === 0) {
-      setToppingWarning("Oopsie swirl first! Add a yogurt flavour before toppings.");
+      setToppingWarning("Oopsie scoop first! Add an ice cream flavour before toppings.");
       return;
     }
 
@@ -101,7 +101,7 @@ export default function FroyoBuilder3D() {
           </h2>
 
           <p className="mt-4 text-lg text-brand-muted">
-            Choose your flavour, add toppings, and watch your froyo cup come to
+            Choose your flavour, add toppings, and watch your ice cream cup come to
             life.
           </p>
         </div>
@@ -143,16 +143,16 @@ export default function FroyoBuilder3D() {
                   const active = selectedToppings.some(
                     (item) => item.id === topping.id
                   );
-                  const needsYogurt = selectedFlavours.length === 0;
+                  const needsIceCream = selectedFlavours.length === 0;
 
                   return (
                     <button
                       key={topping.id}
                       onClick={() => toggleTopping(topping)}
-                      aria-disabled={needsYogurt}
+                      aria-disabled={needsIceCream}
                       className={`rounded-2xl border px-4 py-4 text-left transition ${active
                           ? "border-brand-magenta bg-brand-lavender"
-                          : needsYogurt
+                          : needsIceCream
                             ? "border-brand-blue/10 bg-brand-ice/70 opacity-70 hover:border-brand-magenta/30 hover:bg-brand-lavender/70"
                             : "border-brand-blue/20 bg-brand-ice hover:bg-brand-lavender"
                         }`}
@@ -213,7 +213,7 @@ export default function FroyoBuilder3D() {
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.18em] text-brand-magenta">
                           <Sparkles size={15} strokeWidth={2.6} />
-                          Swirl first
+                          Scoop first
                         </div>
                         <p className="mt-1 text-base font-black leading-snug text-brand-purple">
                           {toppingWarning}
@@ -225,7 +225,7 @@ export default function FroyoBuilder3D() {
               )}
             </AnimatePresence>
 
-            <FroyoScene
+            <IceCreamScene
               flavours={selectedFlavours}
               selectedToppings={selectedToppings}
             />
