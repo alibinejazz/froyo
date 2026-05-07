@@ -230,7 +230,14 @@ function Cone() {
     );
 }
 
-function IceCreamScoop({ flavour, position, animateIn = true, targetScale = 1 }) {
+function IceCreamScoop({
+    flavour,
+    position,
+    animateIn = true,
+    targetScale = 1,
+    dippedTop = false,
+    showTip = true,
+}) {
     const group = useRef();
     const scale = useRef(0.16 * targetScale);
     const initialized = useRef(false);
@@ -308,6 +315,18 @@ function IceCreamScoop({ flavour, position, animateIn = true, targetScale = 1 })
             }),
         [flavour.color]
     );
+    const dippedMaterial = useMemo(
+        () =>
+            new THREE.MeshPhysicalMaterial({
+                color: "#4a2a1f",
+                clearcoat: 0.84,
+                clearcoatRoughness: 0.12,
+                metalness: 0,
+                roughness: 0.32,
+                sheen: 0.5,
+            }),
+        []
+    );
 
     return (
         <group ref={group} position={[position[0], 2.72, position[2]]} scale={0.16 * targetScale}>
@@ -323,19 +342,21 @@ function IceCreamScoop({ flavour, position, animateIn = true, targetScale = 1 })
                 <sphereGeometry args={[0.5, 96, 48]} />
             </mesh>
 
-            <mesh position={[0.02, 0.72, 0]} scale={[0.28, 0.2, 0.25]} material={material}>
+            <mesh position={[0.02, 0.72, 0]} scale={[0.28, 0.2, 0.25]} material={dippedTop ? dippedMaterial : material}>
                 <sphereGeometry args={[0.48, 64, 32]} />
             </mesh>
 
-            <mesh position={[0.03, 0.91, 0]} rotation={[0, 0, -0.18]} scale={[0.32, 0.48, 0.31]} material={material}>
-                <coneGeometry args={[0.16, 0.34, 64]} />
-            </mesh>
+            {showTip && (
+                <mesh position={[0.03, 0.91, 0]} rotation={[0, 0, -0.18]} scale={[0.32, 0.48, 0.31]} material={dippedTop ? dippedMaterial : material}>
+                    <coneGeometry args={[0.16, 0.34, 64]} />
+                </mesh>
+            )}
 
         </group>
     );
 }
 
-function IceCreamMix({ flavours }) {
+function IceCreamMix({ flavours, hasDipped = false }) {
     const seenFlavoursRef = useRef(new Set());
     const newFlavourIds = useMemo(
         () => new Set(flavours.filter((flavour) => !seenFlavoursRef.current.has(flavour.id)).map((flavour) => flavour.id)),
@@ -353,14 +374,13 @@ function IceCreamMix({ flavours }) {
             {flavours.map((flavour, index) => {
                 const total = Math.max(1, flavours.length);
                 const t = total === 1 ? 0 : index / (total - 1);
-                const turns = 1.1;
-                const angle = index * ((Math.PI * 2 * turns) / total) - Math.PI / 2;
-                const radius = 0.02 + t * 0.1;
                 const isFirst = index === 0;
+                const isTop = index === total - 1;
+                const layerScale = 1.06 - t * 0.2;
                 const position = [
-                    Math.cos(angle) * radius,
-                    -0.33 + t * 0.2,
-                    -0.2 + Math.sin(angle) * radius * 0.65 + (isFirst ? 0.055 : 0),
+                    0,
+                    -0.36 + t * 0.24,
+                    -0.2,
                 ];
 
                 return (
@@ -369,7 +389,9 @@ function IceCreamMix({ flavours }) {
                             flavour={flavour}
                             position={position}
                             animateIn={newFlavourIds.has(flavour.id)}
-                            targetScale={isFirst ? 1.02 : 1}
+                            targetScale={layerScale + (isFirst ? 0.01 : 0)}
+                            dippedTop={hasDipped}
+                            showTip={isTop}
                         />
                     </group>
                 );
@@ -642,26 +664,34 @@ function ToppingMesh({ type, position, animateIn = true }) {
         );
     }
 
-    return (
-        <group ref={ref} position={[position[0], 3.15, position[2]]}>
-            {sprinklePieces.map(([x, y, z, angle], i) => (
-                <mesh
-                    key={i}
-                    position={[x, y, z]}
-                    rotation={[Math.PI / 2.15, 0.18, angle]}
-                    castShadow
-                >
-                    <capsuleGeometry args={[0.009, 0.065, 5, 10]} />
-                    <meshPhysicalMaterial
-                        color={["#f51ab7", "#16bfd1", "#f5c400", "#f8f8f8"][i % 4]}
-                        clearcoat={0.45}
-                        clearcoatRoughness={0.2}
-                        roughness={0.38}
-                    />
-                </mesh>
-            ))}
-        </group>
-    );
+    if (type === "dipped") {
+        return null;
+    }
+
+    if (type === "sprinkles") {
+        return (
+            <group ref={ref} position={[position[0], 3.15, position[2]]}>
+                {sprinklePieces.map(([x, y, z, angle], i) => (
+                    <mesh
+                        key={i}
+                        position={[x, y, z]}
+                        rotation={[Math.PI / 2.15, 0.18, angle]}
+                        castShadow
+                    >
+                        <capsuleGeometry args={[0.009, 0.065, 5, 10]} />
+                        <meshPhysicalMaterial
+                            color={["#f51ab7", "#16bfd1", "#f5c400", "#f8f8f8"][i % 4]}
+                            clearcoat={0.45}
+                            clearcoatRoughness={0.2}
+                            roughness={0.38}
+                        />
+                    </mesh>
+                ))}
+            </group>
+        );
+    }
+
+    return null;
 }
 
 function Toppings({ selectedToppings }) {
@@ -705,6 +735,8 @@ function Toppings({ selectedToppings }) {
 }
 
 function SceneContent({ flavours, selectedToppings }) {
+    const hasDipped = selectedToppings.some((item) => item.id === "dipped");
+
     return (
         <>
             <color attach="background" args={["#ffffff"]} />
@@ -720,7 +752,7 @@ function SceneContent({ flavours, selectedToppings }) {
 <ConeFloorShadow/>
             <group position={[0, -0.02, 0]} rotation={[0.02, -0.02, 0]} scale={1}>
                 <Cone />
-                <IceCreamMix flavours={flavours} />
+                <IceCreamMix flavours={flavours} hasDipped={hasDipped} />
                 <Toppings selectedToppings={selectedToppings} />
             </group>
 

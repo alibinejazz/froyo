@@ -1,8 +1,8 @@
-import { Camera, Clock, MapPin } from "lucide-react";
+import { Camera, Clock, MapPin, Phone } from "lucide-react";
 import logo from "../assets/logo.png";
 
 const mapQuery = encodeURIComponent(
-  "414 E Main St Unit 1A, Buena Vista, CO 81211, United States"
+  "102 E Main St, Shawnee, OK 74801, United States"
 );
 
 export default function Footer() {
@@ -12,11 +12,11 @@ export default function Footer() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
           <div>
             <div className="flex items-center gap-4">
-              <img src={logo} alt="Louie's Ice Cream Shop" className="h-16 w-16 rounded-xl bg-white p-1.5 object-contain shadow-lg" />
+              <img src={logo} alt="1895 Homemade Ice Cream" className="h-24 w-24 rounded-xl bg-white p-1.5 object-contain shadow-lg" />
               <div>
-                <h3 className="text-2xl font-black leading-tight">Louie's Ice Cream Shop</h3>
+                <h3 className="text-2xl font-black leading-tight">1895 Homemade Ice Cream</h3>
                 <p className="mt-1 max-w-md text-sm font-semibold text-white/75">
-                  Scoop shop vibes, sundae favorites, and handcrafted treats in Buena Vista, Colorado.
+                  Treat yourself to handcrafted scoops, classic favorites, and signature ice cream since 1895.
                 </p>
               </div>
             </div>
@@ -28,10 +28,23 @@ export default function Footer() {
                   Visit Us
                 </p>
                 <p className="text-sm font-bold leading-relaxed text-white/90">
-                  414 E Main St Unit 1A
+                  102 E Main St
                   <br />
-                  Buena Vista, CO 81211, United States
+                  Shawnee, OK 74801, United States
                 </p>
+              </div>
+
+              <div>
+                <p className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] text-brand-blue">
+                  <Phone size={15} strokeWidth={2.6} />
+                  Contact
+                </p>
+                <div className="space-y-1 text-sm font-bold text-white/90">
+                  <a href="tel:+14055106961" className="hover:text-brand-blue transition">
+                    +1 405-510-6961
+                  </a>
+                  <p className="text-white/80">Treat yourself</p>
+                </div>
               </div>
 
               <div>
@@ -41,13 +54,13 @@ export default function Footer() {
                 </p>
                 <div className="space-y-1 text-sm font-bold text-white/90">
                   {[
-                    ["Mon", "12-8 PM"],
-                    ["Tue", "12-8 PM"],
-                    ["Wed", "Closed"],
-                    ["Thu", "12-8 PM"],
-                    ["Fri", "12-8 PM"],
-                    ["Sat", "12-8 PM"],
-                    ["Sun", "12-8 PM"],
+                    ["Mon", "1-9 PM"],
+                    ["Tue", "1-9 PM"],
+                    ["Wed", "1-9 PM"],
+                    ["Thu", "1-9 PM"],
+                    ["Fri", "1-9 PM"],
+                    ["Sat", "1-9 PM"],
+                    ["Sun", "1-9 PM"],
                   ].map(([day, time]) => (
                     <p key={day} className="grid grid-cols-[3.2rem_1fr] gap-2">
                       <span>{day}</span>
@@ -59,7 +72,7 @@ export default function Footer() {
             </div>
 
             <a
-              href="https://www.instagram.com/officiallouiesicecream/"
+              href="https://www.instagram.com/1895homemade/"
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-xs font-black text-white transition hover:border-brand-blue/50 hover:text-brand-blue"
@@ -87,9 +100,9 @@ export default function Footer() {
 
             <div className="overflow-hidden rounded-xl ring-1 ring-white/15">
               <iframe
-                title="Louie's Ice Cream Shop Buena Vista map"
+                title="1895 Homemade Ice Cream Shawnee map"
                 src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-                className="h-[230px] w-full border-0"
+                className="h-[390px] w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

@@ -2,42 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { IceCreamBowl, Sparkles } from "lucide-react";
 import IceCreamScene from "./IceCreamScene";
-
-const flavours = [
-  {
-    id: "cappuccino-caramel",
-    name: "Cappuccino Caramel",
-    color: "#b8835a",
-  },
-  {
-    id: "strawberry-sorbet",
-    name: "Strawberry Sorbet",
-    color: "#f07aa7",
-  },
-  {
-    id: "salty-butter-caramel",
-    name: "Salty Butter Caramel",
-    color: "#d8a463",
-  },
-  {
-    id: "pistachio",
-    name: "Pistachio",
-    color: "#9ecf8b",
-  },
-  {
-    id: "mint-chocolate-chip",
-    name: "Mint Chocolate Chip",
-    color: "#9fd7c6",
-  },
-];
-
-const toppings = [
-  { id: "brownie-bits", name: "Brownie Bits" },
-  { id: "oreo-bits", name: "Oreo Bits" },
-  { id: "mini-mms", name: "Mini M&Ms" },
-  { id: "gummy-bears", name: "Gummy Bears" },
-  { id: "sprinkles", name: "Sprinkles" },
-];
+import { playgroundFlavors as flavours, playgroundToppings as toppings } from "../data/menuData";
 
 export default function IceCreamBuilder3D() {
   const [selectedFlavours, setSelectedFlavours] = useState([]);

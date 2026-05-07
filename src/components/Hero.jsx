@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import logo from "../assets/logo.png";
 
+const heroHighlights = ["🍦", "🍨", "🥤", "🍪", "🥣", "✨"];
+
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center px-5 md:px-10 lg:px-20 pt-48 md:pt-44 lg:pt-32">
@@ -15,7 +17,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             className="text-sm font-black uppercase tracking-[0.35em] text-brand-magenta"
           >
-            Louie's Ice Cream Shop • Handcrafted Scoops
+            1895 Homemade Ice Cream • Treat yourself
           </motion.p>
 
           <motion.h1
@@ -24,9 +26,9 @@ export default function Hero() {
             transition={{ delay: 0.1 }}
             className="mt-5 text-6xl md:text-8xl font-black tracking-[-0.08em] leading-none text-brand-purple"
           >
-            Scoop into
+            Treat yourself to
             <span className="block text-brand-blue drop-shadow-sm">
-              happiness.
+              homemade joy.
             </span>
           </motion.h1>
 
@@ -36,9 +38,7 @@ export default function Hero() {
             transition={{ delay: 0.2 }}
             className="mt-6 text-lg md:text-xl text-brand-muted max-w-xl"
           >
-            A bold, colourful ice cream experience with classic scoops,
-            seasonal specials, lighter options, matcha drinks, iced teas, and
-            coolers.
+            Handcrafted ice cream, classic favorites, and sweet moments worth sharing.
           </motion.p>
 
           <motion.div
@@ -73,7 +73,7 @@ export default function Hero() {
             <div className="rounded-[2.5rem] bg-gradient-to-br from-brand-ice via-white to-brand-lavender min-h-[430px] flex flex-col items-center justify-center text-center p-8">
               <img
                 src={logo}
-                alt="Louie's Ice Cream Shop"
+                alt="1895 Homemade Ice Cream"
                 className="w-64 md:w-80 object-contain drop-shadow-xl"
               />
 
@@ -82,12 +82,11 @@ export default function Hero() {
               </h3>
 
               <p className="mt-3 text-brand-muted font-semibold">
-                Choose your scoops, add toppings, drizzle your sauce, and
-                enjoy.
+                Classic menu favorites made fresh, just the way you like.
               </p>
 
               <div className="mt-8 grid grid-cols-3 gap-3 w-full">
-                {["☕", "🍓", "🥜", "🍫", "🍪", "🍬"].map((item) => (
+                {heroHighlights.map((item) => (
                   <div
                     key={item}
                     className="bg-white rounded-3xl py-5 text-4xl shadow-md border border-brand-blue/20"
@@ -100,8 +99,8 @@ export default function Hero() {
           </div>
 
           <div className="absolute -bottom-6 -left-6 rounded-3xl bg-brand-purple text-white px-6 py-4 shadow-xl border-4 border-white">
-            <p className="font-black text-2xl">Freshly Scooped Daily</p>
-            <p className="text-sm text-brand-blue">Signature ice cream shop</p>
+            <p className="font-black text-2xl">Treat yourself</p>
+            <p className="text-sm text-brand-blue">1895 Homemade Ice Cream</p>
           </div>
         </motion.div>
       </div>

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
-import scene1 from "../assets/scene1.jpg";
-import scene2 from "../assets/scene2.jpg";
+import scene1 from "../assets/scene1.png";
+import scene2 from "../assets/scene2.png";
 import scene3 from "../assets/scene3.jpg";
 import scene4 from "../assets/scene4.jpg";
 
@@ -13,7 +13,7 @@ const outletImages = [
   },
   {
     image: scene2,
-    title: "Step Into Louie's",
+    title: "Step Into 1895",
     subtitle: "Where colour, cravings, and cool vibes come together.",
   },
   {

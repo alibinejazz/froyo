@@ -23,12 +23,12 @@ const items = [
   },
 ];
 
-export default function WhyLouies() {
+export default function WhyIceCream() {
   return (
     <section id="why" className="px-5 md:px-10 lg:px-20 py-20 bg-white">
       <div className="max-w-7xl mx-auto">
         <p className="text-sm font-black text-brand-magenta uppercase tracking-[0.3em]">
-          Why Louie's
+          Why 1895
         </p>
 
         <h2 className="mt-3 text-4xl md:text-6xl font-black tracking-tight text-brand-purple">

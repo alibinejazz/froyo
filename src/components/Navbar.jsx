@@ -26,8 +26,8 @@ export default function Navbar() {
                     <a href="#" className="flex shrink-0 items-center">
                         <img
                             src={logo}
-                            alt="Louie's Ice Cream Shop"
-                            className="h-11 w-auto object-contain md:h-14"
+                            alt="1895 Homemade Ice Cream"
+                            className="h-11 w-auto object-contain md:h-18"
                         />
                     </a>
 
